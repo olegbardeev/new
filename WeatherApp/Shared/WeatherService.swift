@@ -146,12 +146,20 @@ class WeatherService {
     private func parseHourTime(_ timeString: String) -> Date? {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        // Use POSIX locale for consistent parsing regardless of user's locale settings
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        // Use UTC timezone for consistent parsing; display code handles local conversion
+        formatter.timeZone = TimeZone(identifier: "UTC")
         return formatter.date(from: timeString)
     }
 
     private func parseDate(_ dateString: String) -> Date? {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
+        // Use POSIX locale for consistent parsing regardless of user's locale settings
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        // Use UTC timezone for consistent parsing
+        formatter.timeZone = TimeZone(identifier: "UTC")
         return formatter.date(from: dateString)
     }
 
