@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Outer blue circle background -->
+  <circle cx="256" cy="256" r="256" fill="#1976D2"/>
+  
+  <!-- Inner white circle -->
+  <circle cx="256" cy="256" r="220" fill="#FFFFFF"/>
+  
+  <!-- Stylized airplane tail fin -->
+  <g fill="#1976D2">
+    <!-- Main tail fin shape -->
+    <path d="M180 120 L280 120 L320 200 L280 200 L260 160 L200 160 L180 120Z"/>
+    
+    <!-- Curved accent/swoosh element -->
+    <path d="M160 140 Q200 180 320 160 Q340 200 300 220 Q200 200 140 180 Q120 160 160 140Z"/>
+    
+    <!-- Modern stylized tail fin -->
+    <path d="M200 100 
+             L320 100 
+             L340 140 
+             Q360 180 340 200
+             L280 200
+             L260 160
+             L220 160
+             L200 100Z"/>
+    
+    <!-- Swoosh curve -->
+    <path d="M140 160
+             Q180 200 280 180
+             Q320 190 340 220
+             L320 240
+             Q280 210 200 220
+             Q140 210 120 180
+             Q120 160 140 160Z"/>
+  </g>
+  
+  <!-- FLY Text -->
+  <text x="256" y="340" 
+        font-family="Arial, Helvetica, sans-serif" 
+        font-weight="bold" 
+        font-size="120" 
+        fill="#1976D2" 
+        text-anchor="middle" 
+        dominant-baseline="middle">FLY</text>
+</svg>
