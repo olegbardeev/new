@@ -1,0 +1,898 @@
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Platform,
+  ActivityIndicator,
+  Modal,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import * as Linking from 'expo-linking';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { format, addDays } from 'date-fns';
+import { useSearchStore } from '../../src/store/searchStore';
+import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
+
+export default function FlightsScreen() {
+  const {
+    origin,
+    destination,
+    departDate,
+    returnDate,
+    adults,
+    children,
+    infants,
+    tripType,
+    setOrigin,
+    setDestination,
+    setDepartDate,
+    setReturnDate,
+    setAdults,
+    setChildren,
+    setInfants,
+    setTripType,
+  } = useSearchStore();
+
+  const [showDepartPicker, setShowDepartPicker] = useState(false);
+  const [showReturnPicker, setShowReturnPicker] = useState(false);
+  const [showPassengerModal, setShowPassengerModal] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
+  const [flightDeals, setFlightDeals] = useState([]);
+  const [hasSearched, setHasSearched] = useState(false);
+
+  useEffect(function loadDealsEffect() {
+    loadFlightDeals();
+  }, []);
+
+  async function loadFlightDeals() {
+    try {
+      const deals = await travelpayoutsApi.getPopularFlightDeals();
+      setFlightDeals(deals);
+    } catch (error) {
+      console.error('Error loading flight deals:', error);
+    }
+  }
+
+  async function handleSearch() {
+    if (!origin || !destination) {
+      return;
+    }
+
+    setLoading(true);
+    setHasSearched(true);
+    try {
+      const results = await travelpayoutsApi.searchFlights(
+        origin.toUpperCase(),
+        destination.toUpperCase(),
+        departDate,
+        tripType === 'roundtrip' ? returnDate : undefined
+      );
+      setSearchResults(results);
+    } catch (error) {
+      console.error('Error searching flights:', error);
+      setSearchResults([]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function openBookingLink(flight) {
+    const url = travelpayoutsApi.generateFlightLink(
+      origin.toUpperCase(),
+      destination.toUpperCase(),
+      departDate,
+      tripType === 'roundtrip' ? returnDate : undefined
+    );
+    try {
+      await Linking.openURL(url);
+    } catch (error) {
+      console.error('Error opening link:', error);
+    }
+  }
+
+  async function openDealLink(deal) {
+    try {
+      await Linking.openURL(deal.link);
+    } catch (error) {
+      console.error('Error opening deal link:', error);
+    }
+  }
+
+  function swapLocations() {
+    const temp = origin;
+    setOrigin(destination);
+    setDestination(temp);
+  }
+
+  function handleDepartDateChange(event, selectedDate) {
+    if (Platform.OS === 'android') {
+      setShowDepartPicker(false);
+    }
+    if (selectedDate) {
+      setDepartDate(selectedDate);
+    }
+  }
+
+  function handleReturnDateChange(event, selectedDate) {
+    if (Platform.OS === 'android') {
+      setShowReturnPicker(false);
+    }
+    if (selectedDate) {
+      setReturnDate(selectedDate);
+    }
+  }
+
+  const totalPassengers = adults + children + infants;
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Search Flights</Text>
+          <Text style={styles.headerSubtitle}>Compare 800+ airlines worldwide</Text>
+        </View>
+
+        {/* Search Form */}
+        <View style={styles.searchForm}>
+          {/* Trip Type Toggle */}
+          <View style={styles.tripTypeContainer}>
+            <TouchableOpacity
+              style={[styles.tripTypeButton, tripType === 'roundtrip' && styles.tripTypeActive]}
+              onPress={function() { setTripType('roundtrip'); }}
+            >
+              <Text style={[styles.tripTypeText, tripType === 'roundtrip' && styles.tripTypeTextActive]}>
+                Round Trip
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tripTypeButton, tripType === 'oneway' && styles.tripTypeActive]}
+              onPress={function() { setTripType('oneway'); }}
+            >
+              <Text style={[styles.tripTypeText, tripType === 'oneway' && styles.tripTypeTextActive]}>
+                One Way
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Origin & Destination */}
+          <View style={styles.locationRow}>
+            <View style={styles.inputContainer}>
+              <Ionicons name="airplane-outline" size={20} color="#1976D2" />
+              <TextInput
+                style={styles.input}
+                placeholder="From (IATA)"
+                value={origin}
+                onChangeText={setOrigin}
+                autoCapitalize="characters"
+                maxLength={3}
+              />
+            </View>
+            <TouchableOpacity style={styles.swapButton} onPress={swapLocations}>
+              <Ionicons name="swap-vertical" size={24} color="#1976D2" />
+            </TouchableOpacity>
+            <View style={styles.inputContainer}>
+              <Ionicons name="location-outline" size={20} color="#1976D2" />
+              <TextInput
+                style={styles.input}
+                placeholder="To (IATA)"
+                value={destination}
+                onChangeText={setDestination}
+                autoCapitalize="characters"
+                maxLength={3}
+              />
+            </View>
+          </View>
+
+          {/* Dates */}
+          <View style={styles.datesRow}>
+            <TouchableOpacity
+              style={styles.dateButton}
+              onPress={function() { setShowDepartPicker(true); }}
+            >
+              <Ionicons name="calendar-outline" size={20} color="#1976D2" />
+              <View style={styles.dateContent}>
+                <Text style={styles.dateLabel}>Depart</Text>
+                <Text style={styles.dateValue}>{format(departDate, 'MMM dd, yyyy')}</Text>
+              </View>
+            </TouchableOpacity>
+            {tripType === 'roundtrip' && (
+              <TouchableOpacity
+                style={styles.dateButton}
+                onPress={function() { setShowReturnPicker(true); }}
+              >
+                <Ionicons name="calendar-outline" size={20} color="#1976D2" />
+                <View style={styles.dateContent}>
+                  <Text style={styles.dateLabel}>Return</Text>
+                  <Text style={styles.dateValue}>{format(returnDate, 'MMM dd, yyyy')}</Text>
+                </View>
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Passengers */}
+          <TouchableOpacity
+            style={styles.passengersButton}
+            onPress={function() { setShowPassengerModal(true); }}
+          >
+            <Ionicons name="people-outline" size={20} color="#1976D2" />
+            <Text style={styles.passengersText}>
+              {totalPassengers} Passenger{totalPassengers > 1 ? 's' : ''}
+            </Text>
+            <Ionicons name="chevron-down" size={20} color="#666" />
+          </TouchableOpacity>
+
+          {/* Search Button */}
+          <TouchableOpacity
+            style={[styles.searchButton, (!origin || !destination) && styles.searchButtonDisabled]}
+            onPress={handleSearch}
+            disabled={!origin || !destination}
+          >
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <View style={styles.searchButtonContent}>
+                <Ionicons name="search" size={20} color="#fff" />
+                <Text style={styles.searchButtonText}>Search Flights</Text>
+              </View>
+            )}
+          </TouchableOpacity>
+        </View>
+
+        {/* Search Results */}
+        {hasSearched && (
+          <View style={styles.resultsSection}>
+            <Text style={styles.resultsTitle}>
+              {loading ? 'Searching...' : searchResults.length + ' Flights Found'}
+            </Text>
+            {searchResults.length > 0 ? (
+              searchResults.map(function(flight, index) {
+                return (
+                  <TouchableOpacity
+                    key={index}
+                    style={styles.resultCard}
+                    onPress={function() { openBookingLink(flight); }}
+                  >
+                    <View style={styles.resultHeader}>
+                      <Text style={styles.resultAirline}>{flight.airline}</Text>
+                      <Text style={styles.resultPrice}>${flight.price}</Text>
+                    </View>
+                    <View style={styles.resultRoute}>
+                      <View style={styles.routePoint}>
+                        <Text style={styles.routeCode}>{flight.origin}</Text>
+                        <Text style={styles.routeTime}>{flight.departureTime}</Text>
+                      </View>
+                      <View style={styles.routeLine}>
+                        <View style={styles.routeLineInner} />
+                        <Ionicons name="airplane" size={16} color="#1976D2" />
+                        <View style={styles.routeLineInner} />
+                      </View>
+                      <View style={styles.routePoint}>
+                        <Text style={styles.routeCode}>{flight.destination}</Text>
+                        <Text style={styles.routeTime}>{flight.arrivalTime}</Text>
+                      </View>
+                    </View>
+                    <View style={styles.resultFooter}>
+                      <Text style={styles.resultStops}>
+                        {flight.stops === 0 ? 'Direct' : flight.stops + ' stop' + (flight.stops > 1 ? 's' : '')}
+                      </Text>
+                      <TouchableOpacity style={styles.bookButton}>
+                        <Text style={styles.bookButtonText}>Book Now</Text>
+                        <Ionicons name="arrow-forward" size={16} color="#fff" />
+                      </TouchableOpacity>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })
+            ) : !loading ? (
+              <View style={styles.noResults}>
+                <Ionicons name="airplane-outline" size={48} color="#ccc" />
+                <Text style={styles.noResultsText}>No flights found for this route</Text>
+                <Text style={styles.noResultsSubtext}>Try different dates or destinations</Text>
+              </View>
+            ) : null}
+          </View>
+        )}
+
+        {/* Flight Deals */}
+        {!hasSearched && (
+          <View style={styles.dealsSection}>
+            <Text style={styles.dealsSectionTitle}>Today's Flight Deals</Text>
+            {flightDeals.map(function(deal, index) {
+              return (
+                <TouchableOpacity
+                  key={index}
+                  style={styles.dealCard}
+                  onPress={function() { openDealLink(deal); }}
+                >
+                  <View style={styles.dealLeft}>
+                    <Text style={styles.dealRoute}>{deal.origin} → {deal.destination}</Text>
+                    <Text style={styles.dealAirline}>{deal.airline}</Text>
+                  </View>
+                  <View style={styles.dealRight}>
+                    <View style={styles.dealDiscount}>
+                      <Text style={styles.dealDiscountText}>-{deal.discount}%</Text>
+                    </View>
+                    <Text style={styles.dealPrice}>${deal.price}</Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        )}
+
+        <View style={styles.bottomPadding} />
+      </ScrollView>
+
+      {/* Date Pickers for iOS */}
+      {Platform.OS === 'ios' && showDepartPicker && (
+        <Modal visible={showDepartPicker} transparent animationType="slide">
+          <View style={styles.modalOverlay}>
+            <View style={styles.datePickerModal}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>Select Departure Date</Text>
+                <TouchableOpacity onPress={function() { setShowDepartPicker(false); }}>
+                  <Ionicons name="close" size={24} color="#333" />
+                </TouchableOpacity>
+              </View>
+              <DateTimePicker
+                value={departDate}
+                mode="date"
+                display="spinner"
+                minimumDate={new Date()}
+                onChange={handleDepartDateChange}
+                style={styles.iosPicker}
+              />
+              <TouchableOpacity style={styles.doneButton} onPress={function() { setShowDepartPicker(false); }}>
+                <Text style={styles.doneButtonText}>Done</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {Platform.OS === 'ios' && showReturnPicker && (
+        <Modal visible={showReturnPicker} transparent animationType="slide">
+          <View style={styles.modalOverlay}>
+            <View style={styles.datePickerModal}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>Select Return Date</Text>
+                <TouchableOpacity onPress={function() { setShowReturnPicker(false); }}>
+                  <Ionicons name="close" size={24} color="#333" />
+                </TouchableOpacity>
+              </View>
+              <DateTimePicker
+                value={returnDate}
+                mode="date"
+                display="spinner"
+                minimumDate={departDate}
+                onChange={handleReturnDateChange}
+                style={styles.iosPicker}
+              />
+              <TouchableOpacity style={styles.doneButton} onPress={function() { setShowReturnPicker(false); }}>
+                <Text style={styles.doneButtonText}>Done</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {/* Android Date Pickers */}
+      {Platform.OS === 'android' && showDepartPicker && (
+        <DateTimePicker
+          value={departDate}
+          mode="date"
+          display="default"
+          minimumDate={new Date()}
+          onChange={handleDepartDateChange}
+        />
+      )}
+
+      {Platform.OS === 'android' && showReturnPicker && (
+        <DateTimePicker
+          value={returnDate}
+          mode="date"
+          display="default"
+          minimumDate={departDate}
+          onChange={handleReturnDateChange}
+        />
+      )}
+
+      {/* Passenger Modal */}
+      <Modal visible={showPassengerModal} transparent animationType="slide">
+        <View style={styles.modalOverlay}>
+          <View style={styles.passengerModal}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Passengers</Text>
+              <TouchableOpacity onPress={function() { setShowPassengerModal(false); }}>
+                <Ionicons name="close" size={24} color="#333" />
+              </TouchableOpacity>
+            </View>
+            
+            {/* Adults */}
+            <View style={styles.passengerRow}>
+              <View>
+                <Text style={styles.passengerLabel}>Adults</Text>
+                <Text style={styles.passengerSubLabel}>12+ years</Text>
+              </View>
+              <View style={styles.counterContainer}>
+                <TouchableOpacity
+                  style={[styles.counterButton, adults <= 1 && styles.counterButtonDisabled]}
+                  onPress={function() { if (adults > 1) setAdults(adults - 1); }}
+                  disabled={adults <= 1}
+                >
+                  <Ionicons name="remove" size={20} color={adults <= 1 ? '#ccc' : '#1976D2'} />
+                </TouchableOpacity>
+                <Text style={styles.counterValue}>{adults}</Text>
+                <TouchableOpacity
+                  style={styles.counterButton}
+                  onPress={function() { setAdults(adults + 1); }}
+                >
+                  <Ionicons name="add" size={20} color="#1976D2" />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* Children */}
+            <View style={styles.passengerRow}>
+              <View>
+                <Text style={styles.passengerLabel}>Children</Text>
+                <Text style={styles.passengerSubLabel}>2-11 years</Text>
+              </View>
+              <View style={styles.counterContainer}>
+                <TouchableOpacity
+                  style={[styles.counterButton, children <= 0 && styles.counterButtonDisabled]}
+                  onPress={function() { if (children > 0) setChildren(children - 1); }}
+                  disabled={children <= 0}
+                >
+                  <Ionicons name="remove" size={20} color={children <= 0 ? '#ccc' : '#1976D2'} />
+                </TouchableOpacity>
+                <Text style={styles.counterValue}>{children}</Text>
+                <TouchableOpacity
+                  style={styles.counterButton}
+                  onPress={function() { setChildren(children + 1); }}
+                >
+                  <Ionicons name="add" size={20} color="#1976D2" />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* Infants */}
+            <View style={styles.passengerRow}>
+              <View>
+                <Text style={styles.passengerLabel}>Infants</Text>
+                <Text style={styles.passengerSubLabel}>Under 2 years</Text>
+              </View>
+              <View style={styles.counterContainer}>
+                <TouchableOpacity
+                  style={[styles.counterButton, infants <= 0 && styles.counterButtonDisabled]}
+                  onPress={function() { if (infants > 0) setInfants(infants - 1); }}
+                  disabled={infants <= 0}
+                >
+                  <Ionicons name="remove" size={20} color={infants <= 0 ? '#ccc' : '#1976D2'} />
+                </TouchableOpacity>
+                <Text style={styles.counterValue}>{infants}</Text>
+                <TouchableOpacity
+                  style={styles.counterButton}
+                  onPress={function() { setInfants(infants + 1); }}
+                >
+                  <Ionicons name="add" size={20} color="#1976D2" />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <TouchableOpacity style={styles.doneButton} onPress={function() { setShowPassengerModal(false); }}>
+              <Text style={styles.doneButtonText}>Done</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f7fa',
+  },
+  header: {
+    backgroundColor: '#1976D2',
+    padding: 20,
+    paddingBottom: 40,
+  },
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#fff',
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: 'rgba(255,255,255,0.8)',
+    marginTop: 4,
+  },
+  searchForm: {
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginTop: -24,
+    borderRadius: 16,
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 5,
+  },
+  tripTypeContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#f5f7fa',
+    borderRadius: 8,
+    padding: 4,
+    marginBottom: 16,
+  },
+  tripTypeButton: {
+    flex: 1,
+    paddingVertical: 10,
+    alignItems: 'center',
+    borderRadius: 6,
+  },
+  tripTypeActive: {
+    backgroundColor: '#1976D2',
+  },
+  tripTypeText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#666',
+  },
+  tripTypeTextActive: {
+    color: '#fff',
+  },
+  locationRow: {
+    marginBottom: 12,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f5f7fa',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    height: 52,
+    marginBottom: 8,
+  },
+  input: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 16,
+    color: '#1a1a1a',
+  },
+  swapButton: {
+    position: 'absolute',
+    right: 12,
+    top: 20,
+    backgroundColor: '#fff',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    zIndex: 1,
+  },
+  datesRow: {
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  dateButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f5f7fa',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    marginRight: 8,
+  },
+  dateContent: {
+    marginLeft: 10,
+  },
+  dateLabel: {
+    fontSize: 12,
+    color: '#666',
+  },
+  dateValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#1a1a1a',
+    marginTop: 2,
+  },
+  passengersButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f5f7fa',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 14,
+    marginBottom: 16,
+  },
+  passengersText: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 16,
+    color: '#1a1a1a',
+  },
+  searchButton: {
+    backgroundColor: '#1976D2',
+    borderRadius: 8,
+    height: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  searchButtonDisabled: {
+    backgroundColor: '#B0BEC5',
+  },
+  searchButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  searchButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginLeft: 8,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  datePickerModal: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+  },
+  passengerModal: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1a1a1a',
+  },
+  iosPicker: {
+    height: 200,
+  },
+  doneButton: {
+    backgroundColor: '#1976D2',
+    borderRadius: 8,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  doneButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  passengerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  passengerLabel: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#1a1a1a',
+  },
+  passengerSubLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 2,
+  },
+  counterContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  counterButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#E3F2FD',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  counterButtonDisabled: {
+    backgroundColor: '#f5f5f5',
+  },
+  counterValue: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginHorizontal: 16,
+    minWidth: 24,
+    textAlign: 'center',
+  },
+  resultsSection: {
+    padding: 16,
+  },
+  resultsTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1a1a1a',
+    marginBottom: 12,
+  },
+  resultCard: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  resultHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  resultAirline: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#666',
+  },
+  resultPrice: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#1976D2',
+  },
+  resultRoute: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  routePoint: {
+    alignItems: 'center',
+  },
+  routeCode: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1a1a1a',
+  },
+  routeTime: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 2,
+  },
+  routeLine: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 12,
+  },
+  routeLineInner: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#E0E0E0',
+  },
+  resultFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  resultStops: {
+    fontSize: 13,
+    color: '#666',
+  },
+  bookButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1976D2',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  bookButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
+    marginRight: 4,
+  },
+  noResults: {
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  noResultsText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#666',
+    marginTop: 12,
+  },
+  noResultsSubtext: {
+    fontSize: 14,
+    color: '#999',
+    marginTop: 4,
+  },
+  dealsSection: {
+    padding: 16,
+  },
+  dealsSectionTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#1a1a1a',
+    marginBottom: 12,
+  },
+  dealCard: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  dealLeft: {
+    flex: 1,
+  },
+  dealRoute: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1a1a1a',
+  },
+  dealAirline: {
+    fontSize: 13,
+    color: '#666',
+    marginTop: 2,
+  },
+  dealRight: {
+    alignItems: 'flex-end',
+  },
+  dealDiscount: {
+    backgroundColor: '#FFEBEE',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginBottom: 4,
+  },
+  dealDiscountText: {
+    color: '#E53935',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  dealPrice: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#1976D2',
+  },
+  bottomPadding: {
+    height: 24,
+  },
+});
