@@ -13,10 +13,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
+import { t, useLanguageStore } from '../../src/i18n';
 
 var screenWidth = Dimensions.get('window').width;
 
 export default function DealsScreen() {
+  var { locale, isRTL } = useLanguageStore();
   var [activeTab, setActiveTab] = useState('flights');
   var [flightDeals, setFlightDeals] = useState([]);
   var [hotelDeals, setHotelDeals] = useState([]);
@@ -217,9 +219,13 @@ export default function DealsScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      {/* Header */}
+      {/* Header with Logo */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Today's Top Deals</Text>
+        <Image
+          source={require('../../assets/images/flydoha-logo.png')}
+          style={styles.headerLogo}
+          resizeMode="contain"
+        />
         <Text style={styles.headerSubtitle}>Exclusive offers from trusted partners</Text>
       </View>
 
@@ -264,16 +270,16 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: '#1976D2',
     padding: 20,
+    alignItems: 'center',
   },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#fff',
+  headerLogo: {
+    width: 120,
+    height: 50,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.8)',
-    marginTop: 4,
+    color: 'rgba(255,255,255,0.9)',
+    marginTop: 8,
   },
   tabContainer: {
     flexDirection: 'row',

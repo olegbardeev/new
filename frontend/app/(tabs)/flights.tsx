@@ -9,6 +9,7 @@ import {
   Platform,
   ActivityIndicator,
   Modal,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -136,9 +137,13 @@ export default function FlightsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
+        {/* Header with Logo */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>Search Flights</Text>
+          <Image
+            source={require('../../assets/images/flydoha-logo.png')}
+            style={styles.headerLogo}
+            resizeMode="contain"
+          />
           <Text style={styles.headerSubtitle}>Compare 800+ airlines worldwide</Text>
         </View>
 
@@ -509,16 +514,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#1976D2',
     padding: 20,
     paddingBottom: 40,
+    alignItems: 'center',
   },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#fff',
+  headerLogo: {
+    width: 120,
+    height: 50,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.8)',
-    marginTop: 4,
+    color: 'rgba(255,255,255,0.9)',
+    marginTop: 8,
   },
   searchForm: {
     backgroundColor: '#fff',

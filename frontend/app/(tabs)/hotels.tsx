@@ -18,10 +18,12 @@ import * as Linking from 'expo-linking';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { format, addDays } from 'date-fns';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
+import { t, useLanguageStore } from '../../src/i18n';
 
 const { width } = Dimensions.get('window');
 
 export default function HotelsScreen() {
+  var { locale, isRTL } = useLanguageStore();
   const [destination, setDestination] = useState('');
   const [checkInDate, setCheckInDate] = useState(addDays(new Date(), 7));
   const [checkOutDate, setCheckOutDate] = useState(addDays(new Date(), 10));
@@ -100,10 +102,14 @@ export default function HotelsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
+        {/* Header with Logo */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>Find Hotels</Text>
-          <Text style={styles.headerSubtitle}>Best rates from Agoda & more</Text>
+          <Image
+            source={require('../../assets/images/flydoha-logo.png')}
+            style={styles.headerLogo}
+            resizeMode="contain"
+          />
+          <Text style={styles.headerSubtitle}>Best hotel rates from Agoda & more</Text>
         </View>
 
         {/* Search Form */}
@@ -393,16 +399,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#1976D2',
     padding: 20,
     paddingBottom: 40,
+    alignItems: 'center',
   },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#fff',
+  headerLogo: {
+    width: 120,
+    height: 50,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.8)',
-    marginTop: 4,
+    color: 'rgba(255,255,255,0.9)',
+    marginTop: 8,
   },
   searchForm: {
     backgroundColor: '#fff',
