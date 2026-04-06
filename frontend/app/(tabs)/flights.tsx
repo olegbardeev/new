@@ -256,53 +256,80 @@ export default function FlightsScreen() {
         {/* Search Results */}
         {hasSearched && (
           <View style={styles.resultsSection}>
-            <Text style={styles.resultsTitle}>
-              {loading ? 'Searching...' : searchResults.length + ' Flights Found'}
-            </Text>
-            {searchResults.length > 0 ? (
-              searchResults.map(function(flight, index) {
-                return (
-                  <TouchableOpacity
-                    key={index}
-                    style={styles.resultCard}
-                    onPress={function() { openBookingLink(flight); }}
-                  >
-                    <View style={styles.resultHeader}>
-                      <Text style={styles.resultAirline}>{flight.airline}</Text>
-                      <Text style={styles.resultPrice}>${flight.price}</Text>
-                    </View>
-                    <View style={styles.resultRoute}>
-                      <View style={styles.routePoint}>
-                        <Text style={styles.routeCode}>{flight.origin}</Text>
-                        <Text style={styles.routeTime}>{flight.departureTime}</Text>
+            {loading ? (
+              <Text style={styles.resultsTitle}>Searching...</Text>
+            ) : searchResults.length > 0 && searchResults[0].price > 0 ? (
+              <View>
+                <Text style={styles.resultsTitle}>{searchResults.length} Flights Found</Text>
+                {searchResults.map(function(flight, index) {
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      style={styles.resultCard}
+                      onPress={function() { openBookingLink(flight); }}
+                    >
+                      <View style={styles.resultHeader}>
+                        <Text style={styles.resultAirline}>{flight.airline}</Text>
+                        <Text style={styles.resultPrice}>${flight.price}</Text>
                       </View>
-                      <View style={styles.routeLine}>
-                        <View style={styles.routeLineInner} />
-                        <Ionicons name="airplane" size={16} color="#1976D2" />
-                        <View style={styles.routeLineInner} />
+                      <View style={styles.resultRoute}>
+                        <View style={styles.routePoint}>
+                          <Text style={styles.routeCode}>{flight.origin}</Text>
+                          <Text style={styles.routeTime}>{flight.departureTime}</Text>
+                        </View>
+                        <View style={styles.routeLine}>
+                          <View style={styles.routeLineInner} />
+                          <Ionicons name="airplane" size={16} color="#1976D2" />
+                          <View style={styles.routeLineInner} />
+                        </View>
+                        <View style={styles.routePoint}>
+                          <Text style={styles.routeCode}>{flight.destination}</Text>
+                          <Text style={styles.routeTime}>{flight.arrivalTime}</Text>
+                        </View>
                       </View>
-                      <View style={styles.routePoint}>
-                        <Text style={styles.routeCode}>{flight.destination}</Text>
-                        <Text style={styles.routeTime}>{flight.arrivalTime}</Text>
+                      <View style={styles.resultFooter}>
+                        <Text style={styles.resultStops}>
+                          {flight.stops === 0 ? 'Direct' : flight.stops + ' stop' + (flight.stops > 1 ? 's' : '')}
+                        </Text>
+                        <TouchableOpacity style={styles.bookButton}>
+                          <Text style={styles.bookButtonText}>Book Now</Text>
+                          <Ionicons name="arrow-forward" size={16} color="#fff" />
+                        </TouchableOpacity>
                       </View>
-                    </View>
-                    <View style={styles.resultFooter}>
-                      <Text style={styles.resultStops}>
-                        {flight.stops === 0 ? 'Direct' : flight.stops + ' stop' + (flight.stops > 1 ? 's' : '')}
-                      </Text>
-                      <TouchableOpacity style={styles.bookButton}>
-                        <Text style={styles.bookButtonText}>Book Now</Text>
-                        <Ionicons name="arrow-forward" size={16} color="#fff" />
-                      </TouchableOpacity>
-                    </View>
-                  </TouchableOpacity>
-                );
-              })
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
             ) : !loading ? (
-              <View style={styles.noResults}>
-                <Ionicons name="airplane-outline" size={48} color="#ccc" />
-                <Text style={styles.noResultsText}>No flights found for this route</Text>
-                <Text style={styles.noResultsSubtext}>Try different dates or destinations</Text>
+              <View style={styles.compareSection}>
+                <View style={styles.compareIcon}>
+                  <Ionicons name="search" size={32} color="#1976D2" />
+                </View>
+                <Text style={styles.compareTitle}>
+                  {origin.toUpperCase()} → {destination.toUpperCase()}
+                </Text>
+                <Text style={styles.compareSubtitle}>
+                  Compare prices from 800+ airlines on Aviasales
+                </Text>
+                <TouchableOpacity
+                  style={styles.compareButton}
+                  onPress={function() {
+                    var url = travelpayoutsApi.generateFlightLink(
+                      origin.toUpperCase(),
+                      destination.toUpperCase(),
+                      departDate,
+                      tripType === 'roundtrip' ? returnDate : undefined
+                    );
+                    Linking.openURL(url);
+                  }}
+                >
+                  <Ionicons name="airplane" size={20} color="#fff" />
+                  <Text style={styles.compareButtonText}>Compare Prices on Aviasales</Text>
+                  <Ionicons name="open-outline" size={16} color="#fff" />
+                </TouchableOpacity>
+                <Text style={styles.compareNote}>
+                  You will be redirected to Aviasales to see live prices and book
+                </Text>
               </View>
             ) : null}
           </View>
@@ -517,8 +544,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerLogo: {
-    width: 120,
-    height: 50,
+    width: 240,
+    height: 100,
   },
   headerSubtitle: {
     fontSize: 14,
@@ -843,6 +870,58 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#999',
     marginTop: 4,
+  },
+  compareSection: {
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 24,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  compareIcon: {
+    width: 64,
+    height: 64,
+    backgroundColor: '#E3F2FD',
+    borderRadius: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  compareTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#1a1a1a',
+    marginBottom: 8,
+  },
+  compareSubtitle: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  compareButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1976D2',
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  compareButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginHorizontal: 8,
+  },
+  compareNote: {
+    fontSize: 12,
+    color: '#999',
+    textAlign: 'center',
   },
   dealsSection: {
     padding: 16,

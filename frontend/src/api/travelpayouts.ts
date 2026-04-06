@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Constants from 'expo-constants';
 import { format } from 'date-fns';
 import { FlightDeal, FlightSearchResult, HotelDeal, PackageDeal, PopularDestination } from '../types';
 
@@ -9,9 +10,25 @@ export const AFFILIATE_CONFIG = {
   AGODA_CID: '1827032',
 };
 
-const TRAVELPAYOUTS_BASE = 'https://api.travelpayouts.com';
+// Backend API URL - use the proxy URL for API calls
+const getApiBaseUrl = (): string => {
+  const backendUrl = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+  if (backendUrl) {
+    return backendUrl + '/api';
+  }
+  // Fallback for local development
+  return '/api';
+};
 
-// Destination images mapping
+const API_BASE = getApiBaseUrl();
+
+// Create axios instance
+const apiClient = axios.create({
+  baseURL: API_BASE,
+  timeout: 15000,
+});
+
+// Destination images mapping (for client-side fallback)
 const DESTINATION_IMAGES: Record<string, string> = {
   'DXB': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400',
   'BOM': 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=400',
@@ -34,47 +51,37 @@ const getDestinationImage = (code: string): string => {
 
 // API Functions
 export const travelpayoutsApi = {
-  // Get popular flight deals from Doha
+  // Get popular flight deals from Doha (via backend)
   getPopularFlightDeals: async (): Promise<FlightDeal[]> => {
     try {
-      const response = await axios.get(
-        `${TRAVELPAYOUTS_BASE}/v1/city-directions`,
-        {
-          params: {
-            origin: 'DOH',
-            currency: 'USD',
-            token: AFFILIATE_CONFIG.TRAVELPAYOUTS_TOKEN,
-          },
-        }
-      );
+      console.log('[API] Fetching flight deals from backend...');
+      const response = await apiClient.get('/flights/deals', {
+        params: { origin: 'DOH', limit: 10 },
+      });
 
       const data = response.data;
-      if (!data || Object.keys(data).length === 0) {
-        return getStaticFlightDeals();
+      if (data?.success && data?.deals && data.deals.length > 0) {
+        console.log(`[API] Got ${data.deals.length} flight deals (source: ${data.source})`);
+        return data.deals.map((deal: any) => ({
+          origin: deal.origin,
+          destination: deal.destination,
+          airline: deal.airline,
+          price: deal.price,
+          discount: deal.discount,
+          image: deal.image || getDestinationImage(deal.destination),
+          link: deal.link,
+        }));
       }
 
-      const deals: FlightDeal[] = [];
-      for (const [destCode, info] of Object.entries(data).slice(0, 10)) {
-        const flightInfo = info as any;
-        deals.push({
-          origin: 'DOH',
-          destination: destCode,
-          airline: getAirlineName(flightInfo.airline),
-          price: flightInfo.price || Math.floor(Math.random() * 500) + 150,
-          discount: Math.floor(Math.random() * 30) + 10,
-          image: getDestinationImage(destCode),
-          link: generateFlightDeepLink('DOH', destCode),
-        });
-      }
-
-      return deals.length > 0 ? deals : getStaticFlightDeals();
+      console.log('[API] No deals from backend, using local fallback');
+      return getStaticFlightDeals();
     } catch (error) {
-      console.error('Error fetching flight deals:', error);
+      console.error('[API] Error fetching flight deals:', error);
       return getStaticFlightDeals();
     }
   },
 
-  // Search flights
+  // Search flights (via backend)
   searchFlights: async (
     origin: string,
     destination: string,
@@ -82,45 +89,48 @@ export const travelpayoutsApi = {
     returnDate?: Date
   ): Promise<FlightSearchResult[]> => {
     try {
-      const departMonth = format(departDate, 'yyyy-MM');
-      const response = await axios.get(
-        `${TRAVELPAYOUTS_BASE}/v1/prices/calendar`,
-        {
-          params: {
-            origin,
-            destination,
-            depart_date: departMonth,
-            currency: 'USD',
-            token: AFFILIATE_CONFIG.TRAVELPAYOUTS_TOKEN,
-          },
-        }
+      console.log(`[API] Searching flights ${origin} -> ${destination}...`);
+      const params: any = {
+        origin: origin.toUpperCase(),
+        destination: destination.toUpperCase(),
+        depart_date: format(departDate, 'yyyy-MM-dd'),
+      };
+      if (returnDate) {
+        params.return_date = format(returnDate, 'yyyy-MM-dd');
+      }
+
+      const response = await apiClient.get('/flights/search', { params });
+      const data = response.data;
+
+      if (data?.success && data?.results && data.results.length > 0) {
+        console.log(`[API] Found ${data.results.length} flight results (source: ${data.source})`);
+        return data.results.map((r: any) => ({
+          origin: r.origin,
+          destination: r.destination,
+          airline: r.airline,
+          price: r.price,
+          departureTime: r.departureTime || '--:--',
+          arrivalTime: r.arrivalTime || '--:--',
+          stops: r.stops || 0,
+          duration: r.duration || '',
+          link: r.link || data.bookingLink,
+        }));
+      }
+
+      // No API results — generate redirect-based results
+      console.log('[API] No search results, generating redirect results');
+      return generateRedirectResults(
+        origin.toUpperCase(),
+        destination.toUpperCase(),
+        data?.bookingLink || generateFlightDeepLink(origin, destination, departDate, returnDate),
       );
-
-      const data = response.data?.data;
-      if (!data || Object.keys(data).length === 0) {
-        return generateMockSearchResults(origin, destination);
-      }
-
-      const results: FlightSearchResult[] = [];
-      for (const [date, priceInfo] of Object.entries(data).slice(0, 10)) {
-        const info = priceInfo as any;
-        results.push({
-          origin,
-          destination,
-          airline: getAirlineName(info.airline),
-          price: info.price || Math.floor(Math.random() * 500) + 150,
-          departureTime: info.departure_at ? format(new Date(info.departure_at), 'HH:mm') : '08:30',
-          arrivalTime: info.return_at ? format(new Date(info.return_at), 'HH:mm') : '14:45',
-          stops: info.transfers || 0,
-          duration: `${Math.floor(Math.random() * 8) + 2}h ${Math.floor(Math.random() * 59)}m`,
-          link: generateFlightDeepLink(origin, destination, departDate, returnDate),
-        });
-      }
-
-      return results.length > 0 ? results : generateMockSearchResults(origin, destination);
     } catch (error) {
-      console.error('Error searching flights:', error);
-      return generateMockSearchResults(origin, destination);
+      console.error('[API] Error searching flights:', error);
+      return generateRedirectResults(
+        origin.toUpperCase(),
+        destination.toUpperCase(),
+        generateFlightDeepLink(origin, destination, departDate, returnDate),
+      );
     }
   },
 
@@ -134,79 +144,26 @@ export const travelpayoutsApi = {
     return generateFlightDeepLink(origin, destination, departDate, returnDate);
   },
 
-  // Get hotel deals (using curated data with Agoda affiliate)
+  // Get hotel deals (via backend)
   getHotelDeals: async (): Promise<HotelDeal[]> => {
-    return [
-      {
-        name: 'Mandarin Oriental Bangkok',
-        location: 'Bangkok, Thailand',
-        stars: 5,
-        price: 349,
-        originalPrice: 520,
-        discount: 33,
-        image: 'https://images.unsplash.com/photo-1602693680104-b8ae3138c22b?w=600',
-        partner: 'Agoda',
-        link: `https://www.agoda.com/mandarin-oriental-bangkok/hotel/bangkok-th.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
-      },
-      {
-        name: 'The Ritz-Carlton, Bali',
-        location: 'Bali, Indonesia',
-        stars: 5,
-        price: 459,
-        originalPrice: 680,
-        discount: 32,
-        image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600',
-        partner: 'Agoda',
-        link: `https://www.agoda.com/ritz-carlton-bali/hotel/bali-id.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
-      },
-      {
-        name: 'Park Hyatt Tokyo',
-        location: 'Tokyo, Japan',
-        stars: 5,
-        price: 539,
-        originalPrice: 750,
-        discount: 28,
-        image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600',
-        partner: 'Trip.com',
-        link: 'https://trip.tpm.li/Rj1jLSiq',
-      },
-      {
-        name: 'Marina Bay Sands',
-        location: 'Singapore',
-        stars: 5,
-        price: 419,
-        originalPrice: 590,
-        discount: 29,
-        image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600',
-        partner: 'Agoda',
-        link: `https://www.agoda.com/marina-bay-sands/hotel/singapore-sg.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
-      },
-      {
-        name: 'Burj Al Arab Jumeirah',
-        location: 'Dubai, UAE',
-        stars: 5,
-        price: 899,
-        originalPrice: 1200,
-        discount: 25,
-        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600',
-        partner: 'Agoda',
-        link: `https://www.agoda.com/burj-al-arab-jumeirah/hotel/dubai-ae.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
-      },
-      {
-        name: 'Soneva Fushi',
-        location: 'Maldives',
-        stars: 5,
-        price: 1299,
-        originalPrice: 1800,
-        discount: 28,
-        image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600',
-        partner: 'Trip.com',
-        link: 'https://trip.tpm.li/Rj1jLSiq',
-      },
-    ];
+    try {
+      console.log('[API] Fetching hotel deals from backend...');
+      const response = await apiClient.get('/hotels/deals');
+      const data = response.data;
+      
+      if (data?.success && data?.deals) {
+        console.log(`[API] Got ${data.deals.length} hotel deals`);
+        return data.deals;
+      }
+      
+      return getStaticHotelDeals();
+    } catch (error) {
+      console.error('[API] Error fetching hotel deals:', error);
+      return getStaticHotelDeals();
+    }
   },
 
-  // Get package deals
+  // Get package deals (curated)
   getPackageDeals: async (): Promise<PackageDeal[]> => {
     return [
       {
@@ -256,60 +213,23 @@ export const travelpayoutsApi = {
     ];
   },
 
-  // Get popular destinations from Doha
+  // Get popular destinations from Doha (via backend)
   getPopularDestinations: async (): Promise<PopularDestination[]> => {
     try {
-      const response = await axios.get(
-        `${TRAVELPAYOUTS_BASE}/v1/city-directions`,
-        {
-          params: {
-            origin: 'DOH',
-            currency: 'USD',
-            token: AFFILIATE_CONFIG.TRAVELPAYOUTS_TOKEN,
-          },
-        }
-      );
-
-      const data = response.data;
-      const destinations: PopularDestination[] = [];
+      console.log('[API] Fetching popular destinations from backend...');
+      const response = await apiClient.get('/flights/destinations', {
+        params: { origin: 'DOH' },
+      });
       
-      const cityNames: Record<string, { city: string; country: string }> = {
-        'DXB': { city: 'Dubai', country: 'UAE' },
-        'BOM': { city: 'Mumbai', country: 'India' },
-        'DEL': { city: 'Delhi', country: 'India' },
-        'BKK': { city: 'Bangkok', country: 'Thailand' },
-        'SIN': { city: 'Singapore', country: 'Singapore' },
-        'LHR': { city: 'London', country: 'UK' },
-        'IST': { city: 'Istanbul', country: 'Turkey' },
-        'CAI': { city: 'Cairo', country: 'Egypt' },
-        'KUL': { city: 'Kuala Lumpur', country: 'Malaysia' },
-        'MLE': { city: 'Male', country: 'Maldives' },
-        'BAH': { city: 'Bahrain', country: 'Bahrain' },
-        'KWI': { city: 'Kuwait', country: 'Kuwait' },
-        'RUH': { city: 'Riyadh', country: 'Saudi Arabia' },
-        'JED': { city: 'Jeddah', country: 'Saudi Arabia' },
-        'COK': { city: 'Kochi', country: 'India' },
-        'CMB': { city: 'Colombo', country: 'Sri Lanka' },
-      };
-
-      if (data && Object.keys(data).length > 0) {
-        for (const [code, info] of Object.entries(data).slice(0, 12)) {
-          const flightInfo = info as any;
-          const cityInfo = cityNames[code] || { city: code, country: 'Unknown' };
-          destinations.push({
-            city: cityInfo.city,
-            country: cityInfo.country,
-            code,
-            image: getDestinationImage(code),
-            price: flightInfo.price,
-            link: generateFlightDeepLink('DOH', code),
-          });
-        }
+      const data = response.data;
+      if (data?.success && data?.destinations && data.destinations.length > 0) {
+        console.log(`[API] Got ${data.destinations.length} destinations (source: ${data.source})`);
+        return data.destinations;
       }
-
-      return destinations.length > 0 ? destinations : getStaticDestinations();
+      
+      return getStaticDestinations();
     } catch (error) {
-      console.error('Error fetching destinations:', error);
+      console.error('[API] Error fetching destinations:', error);
       return getStaticDestinations();
     }
   },
@@ -398,6 +318,55 @@ function getStaticFlightDeals(): FlightDeal[] {
   ];
 }
 
+function getStaticHotelDeals(): HotelDeal[] {
+  return [
+    {
+      name: 'Mandarin Oriental Bangkok',
+      location: 'Bangkok, Thailand',
+      stars: 5,
+      price: 349,
+      originalPrice: 520,
+      discount: 33,
+      image: 'https://images.unsplash.com/photo-1602693680104-b8ae3138c22b?w=600',
+      partner: 'Agoda',
+      link: `https://www.agoda.com/mandarin-oriental-bangkok/hotel/bangkok-th.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
+    },
+    {
+      name: 'The Ritz-Carlton, Bali',
+      location: 'Bali, Indonesia',
+      stars: 5,
+      price: 459,
+      originalPrice: 680,
+      discount: 32,
+      image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600',
+      partner: 'Agoda',
+      link: `https://www.agoda.com/ritz-carlton-bali/hotel/bali-id.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
+    },
+    {
+      name: 'Marina Bay Sands',
+      location: 'Singapore',
+      stars: 5,
+      price: 419,
+      originalPrice: 590,
+      discount: 29,
+      image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600',
+      partner: 'Agoda',
+      link: `https://www.agoda.com/marina-bay-sands/hotel/singapore-sg.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
+    },
+    {
+      name: 'Burj Al Arab Jumeirah',
+      location: 'Dubai, UAE',
+      stars: 5,
+      price: 899,
+      originalPrice: 1200,
+      discount: 25,
+      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600',
+      partner: 'Agoda',
+      link: `https://www.agoda.com/burj-al-arab-jumeirah/hotel/dubai-ae.html?cid=${AFFILIATE_CONFIG.AGODA_CID}`,
+    },
+  ];
+}
+
 function getStaticDestinations(): PopularDestination[] {
   return [
     { city: 'Dubai', country: 'UAE', code: 'DXB', image: getDestinationImage('DXB'), price: 89, link: generateFlightDeepLink('DOH', 'DXB') },
@@ -407,7 +376,7 @@ function getStaticDestinations(): PopularDestination[] {
     { city: 'Singapore', country: 'Singapore', code: 'SIN', image: getDestinationImage('SIN'), price: 449, link: generateFlightDeepLink('DOH', 'SIN') },
     { city: 'Istanbul', country: 'Turkey', code: 'IST', image: getDestinationImage('IST'), price: 349, link: generateFlightDeepLink('DOH', 'IST') },
     { city: 'Cairo', country: 'Egypt', code: 'CAI', image: getDestinationImage('CAI'), price: 279, link: generateFlightDeepLink('DOH', 'CAI') },
-    { city: 'Maldives', country: 'Maldives', code: 'MLE', image: getDestinationImage('MLE'), price: 399, link: generateFlightDeepLink('DOH', 'MLE') },
+    { city: 'Male', country: 'Maldives', code: 'MLE', image: getDestinationImage('MLE'), price: 399, link: generateFlightDeepLink('DOH', 'MLE') },
     { city: 'Delhi', country: 'India', code: 'DEL', image: getDestinationImage('DEL'), price: 219, link: generateFlightDeepLink('DOH', 'DEL') },
     { city: 'Kuala Lumpur', country: 'Malaysia', code: 'KUL', image: getDestinationImage('KUL'), price: 429, link: generateFlightDeepLink('DOH', 'KUL') },
     { city: 'Paris', country: 'France', code: 'CDG', image: getDestinationImage('CDG'), price: 549, link: generateFlightDeepLink('DOH', 'CDG') },
@@ -415,21 +384,26 @@ function getStaticDestinations(): PopularDestination[] {
   ];
 }
 
-function generateMockSearchResults(origin: string, destination: string): FlightSearchResult[] {
-  const airlines = ['Qatar Airways', 'Emirates', 'Etihad', 'Turkish Airlines', 'flydubai'];
+function generateRedirectResults(
+  origin: string,
+  destination: string,
+  bookingLink: string
+): FlightSearchResult[] {
+  // Create a single "redirect" result that sends users to Aviasales search
+  const airlines = ['Qatar Airways', 'Emirates', 'Etihad Airways', 'Turkish Airlines', 'flydubai'];
   const results: FlightSearchResult[] = [];
   
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 3; i++) {
     results.push({
       origin,
       destination,
       airline: airlines[i % airlines.length],
-      price: Math.floor(Math.random() * 500) + 150,
-      departureTime: `${String(6 + i * 3).padStart(2, '0')}:${Math.floor(Math.random() * 6) * 10}`,
-      arrivalTime: `${String(10 + i * 3).padStart(2, '0')}:${Math.floor(Math.random() * 6) * 10}`,
-      stops: i % 3,
-      duration: `${Math.floor(Math.random() * 8) + 2}h ${Math.floor(Math.random() * 59)}m`,
-      link: generateFlightDeepLink(origin, destination),
+      price: 0, // Price shown on partner site
+      departureTime: '--:--',
+      arrivalTime: '--:--',
+      stops: i,
+      duration: '',
+      link: bookingLink,
     });
   }
   

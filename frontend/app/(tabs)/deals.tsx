@@ -273,8 +273,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerLogo: {
-    width: 120,
-    height: 50,
+    width: 240,
+    height: 100,
   },
   headerSubtitle: {
     fontSize: 14,

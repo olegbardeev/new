@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
@@ -47,6 +48,13 @@ var TRAVEL_SERVICES = [
     icon: 'wifi',
     link: 'https://airalo.tpm.li/6atKhlXF',
     color: '#9C27B0',
+  },
+  {
+    nameKey: 'flightStatus',
+    descKey: 'flightStatusDesc',
+    icon: 'time',
+    link: 'internal:flight-status',
+    color: '#E53935',
   },
 ];
 
@@ -89,6 +97,12 @@ export default function MoreScreen() {
 
   async function openLink(url) {
     try {
+      // Handle internal navigation links
+      if (url.startsWith('internal:')) {
+        var route = url.replace('internal:', '/');
+        router.push(route);
+        return;
+      }
       await Linking.openURL(url);
     } catch (error) {
       console.error('Error opening link:', error);
@@ -293,8 +307,8 @@ var styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerLogo: {
-    width: 150,
-    height: 60,
+    width: 240,
+    height: 100,
   },
   textRight: {
     textAlign: 'right',

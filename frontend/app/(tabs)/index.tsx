@@ -82,8 +82,11 @@ export default function HomeScreen() {
               style={styles.heroLogo}
               resizeMode="contain"
             />
+            <Text style={styles.heroTagline}>
+              Flights & Hotels Worldwide
+            </Text>
             <Text style={styles.heroSubtitle}>
-              Flights & Hotels Worldwide — save with top booking platforms
+              save with top booking platforms
             </Text>
           </View>
         </View>
@@ -247,10 +250,17 @@ var styles = StyleSheet.create({
     width: 280,
     height: 140,
   },
+  heroTagline: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#fff',
+    marginTop: 16,
+    textAlign: 'center',
+  },
   heroSubtitle: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.9)',
-    marginTop: 12,
+    color: 'rgba(255,255,255,0.85)',
+    marginTop: 4,
     textAlign: 'center',
     paddingHorizontal: 20,
   },
