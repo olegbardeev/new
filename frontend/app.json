@@ -20,7 +20,10 @@
         "backgroundColor": "#1976D2"
       },
       "edgeToEdgeEnabled": true,
-      "permissions": ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"]
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -37,7 +40,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#1976D2"
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true

@@ -8,40 +8,42 @@ import {
   Image,
   Dimensions,
   ActivityIndicator,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
+import { t, useLanguageStore } from '../../src/i18n';
 
 var screenWidth = Dimensions.get('window').width;
 var DEST_CARD_WIDTH = (screenWidth - 48) / 2;
 
 var TRAVEL_SERVICES = [
   {
-    name: 'Travel Insurance',
-    description: 'Comprehensive travel protection worldwide',
+    nameKey: 'travelInsurance',
+    descKey: 'travelInsuranceDesc',
     icon: 'shield-checkmark',
     link: 'https://ektatraveling.tpm.li/alkJi45j',
     color: '#4CAF50',
   },
   {
-    name: 'Flight Compensation',
-    description: 'Get up to €600 for delayed/cancelled flights',
+    nameKey: 'flightCompensation',
+    descKey: 'flightCompensationDesc',
     icon: 'cash',
     link: 'https://compensair.tpm.li/Hx20awEK',
     color: '#FF9800',
   },
   {
-    name: 'Airport Transfers',
-    description: 'Book reliable rides in 150+ countries',
+    nameKey: 'airportTransfers',
+    descKey: 'airportTransfersDesc',
     icon: 'car',
     link: 'https://gettransfer.tpm.li/Eq9HCEon',
     color: '#2196F3',
   },
   {
-    name: 'eSIM Data Plans',
-    description: 'Stay connected in 200+ countries',
+    nameKey: 'esimDataPlans',
+    descKey: 'esimDataPlansDesc',
     icon: 'wifi',
     link: 'https://airalo.tpm.li/6atKhlXF',
     color: '#9C27B0',
@@ -57,9 +59,17 @@ var PARTNERS = [
   { name: 'Discover Cars', desc: 'Car rentals', icon: 'car-sport', link: 'https://discovercars.tpm.li/abc123' },
 ];
 
+var LANGUAGES = [
+  { code: 'en', name: 'English', flag: '🇺🇸' },
+  { code: 'ar', name: 'العربية', flag: '🇶🇦' },
+  { code: 'zh', name: '中文', flag: '🇨🇳' },
+];
+
 export default function MoreScreen() {
+  var { locale, isRTL, setLocale } = useLanguageStore();
   var [destinations, setDestinations] = useState([]);
   var [loading, setLoading] = useState(true);
+  var [showLanguageModal, setShowLanguageModal] = useState(false);
 
   useEffect(function loadDataEffect() {
     loadDestinations();
@@ -85,18 +95,46 @@ export default function MoreScreen() {
     }
   }
 
+  function handleLanguageChange(langCode) {
+    setLocale(langCode);
+    setShowLanguageModal(false);
+  }
+
+  var flexDirection = isRTL ? 'row-reverse' : 'row';
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
+        {/* Header with Logo */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>More</Text>
+          <Image
+            source={require('../../assets/images/flydoha-logo.png')}
+            style={styles.headerLogo}
+            resizeMode="contain"
+          />
+        </View>
+
+        {/* Language Selection */}
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('language')}</Text>
+          <TouchableOpacity
+            style={[styles.languageButton, { flexDirection: flexDirection }]}
+            onPress={function() { setShowLanguageModal(true); }}
+          >
+            <View style={[styles.languageLeft, { flexDirection: flexDirection }]}>
+              <Ionicons name="language" size={24} color="#1976D2" />
+              <Text style={styles.languageText}>
+                {LANGUAGES.find(function(l) { return l.code === locale; })?.name || 'English'}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#999" />
+          </TouchableOpacity>
         </View>
 
         {/* Popular Destinations */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Popular Flights from Doha</Text>
-          <Text style={styles.sectionSubtitle}>Most searched destinations</Text>
+          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('popularFlightsDoha')}</Text>
+          <Text style={[styles.sectionSubtitle, isRTL && styles.textRight]}>{t('mostSearched')}</Text>
           
           {loading ? (
             <ActivityIndicator size="large" color="#1976D2" style={styles.loader} />
@@ -115,7 +153,7 @@ export default function MoreScreen() {
                       <Text style={styles.destCountry}>{dest.country}</Text>
                       {dest.price && (
                         <View style={styles.destPriceTag}>
-                          <Text style={styles.destPrice}>from ${dest.price}</Text>
+                          <Text style={styles.destPrice}>{t('from')} ${dest.price}</Text>
                         </View>
                       )}
                     </View>
@@ -128,24 +166,24 @@ export default function MoreScreen() {
 
         {/* Travel Services */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Travel Services</Text>
-          <Text style={styles.sectionSubtitle}>Essential tools for a worry-free trip</Text>
+          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('travelServices')}</Text>
+          <Text style={[styles.sectionSubtitle, isRTL && styles.textRight]}>{t('essentialTools')}</Text>
           
           {TRAVEL_SERVICES.map(function(service, index) {
             return (
               <TouchableOpacity
                 key={index}
-                style={styles.serviceCard}
+                style={[styles.serviceCard, { flexDirection: flexDirection }]}
                 onPress={function() { openLink(service.link); }}
               >
                 <View style={[styles.serviceIcon, { backgroundColor: service.color + '20' }]}>
                   <Ionicons name={service.icon} size={24} color={service.color} />
                 </View>
                 <View style={styles.serviceInfo}>
-                  <Text style={styles.serviceName}>{service.name}</Text>
-                  <Text style={styles.serviceDesc}>{service.description}</Text>
+                  <Text style={[styles.serviceName, isRTL && styles.textRight]}>{t(service.nameKey)}</Text>
+                  <Text style={[styles.serviceDesc, isRTL && styles.textRight]}>{t(service.descKey)}</Text>
                 </View>
-                <Ionicons name="chevron-forward" size={20} color="#999" />
+                <Ionicons name={isRTL ? "chevron-back" : "chevron-forward"} size={20} color="#999" />
               </TouchableOpacity>
             );
           })}
@@ -153,7 +191,7 @@ export default function MoreScreen() {
 
         {/* Partner Links */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Book with Partners</Text>
+          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('bookWithPartners')}</Text>
           <View style={styles.partnersGrid}>
             {PARTNERS.map(function(partner, index) {
               return (
@@ -175,27 +213,26 @@ export default function MoreScreen() {
 
         {/* About Section */}
         <View style={styles.aboutSection}>
-          <View style={styles.aboutHeader}>
-            <Ionicons name="airplane" size={32} color="#1976D2" />
-            <Text style={styles.aboutTitle}>FlyDoha</Text>
-          </View>
-          <Text style={styles.aboutText}>
-            FlyDoha is a global flight and hotel comparison platform headquartered in Doha, Qatar. 
-            With deep expertise in the Gulf region and connections to over 800 airlines worldwide, 
-            we help travelers everywhere find the best airfares and hotel rates.
+          <Image
+            source={require('../../assets/images/flydoha-logo.png')}
+            style={styles.aboutLogo}
+            resizeMode="contain"
+          />
+          <Text style={[styles.aboutText, isRTL && styles.textRight]}>
+            {t('aboutFlyDoha')}
           </Text>
-          <View style={styles.aboutStats}>
+          <View style={[styles.aboutStats, { flexDirection: flexDirection }]}>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>800+</Text>
-              <Text style={styles.statLabel}>Airlines</Text>
+              <Text style={styles.statLabel}>{t('airlines')}</Text>
             </View>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>1000+</Text>
-              <Text style={styles.statLabel}>Booking Sites</Text>
+              <Text style={styles.statLabel}>{t('bookingSites')}</Text>
             </View>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>3</Text>
-              <Text style={styles.statLabel}>Languages</Text>
+              <Text style={styles.statLabel}>{t('languages')}</Text>
             </View>
           </View>
         </View>
@@ -203,16 +240,49 @@ export default function MoreScreen() {
         {/* Footer */}
         <View style={styles.footer}>
           <Text style={styles.footerText}>© 2025 FlyDoha</Text>
-          <Text style={styles.footerSubtext}>Flights & Hotels Worldwide</Text>
+          <Text style={styles.footerSubtext}>{t('flightsHotelsWorldwide')}</Text>
         </View>
 
         <View style={styles.bottomPadding} />
       </ScrollView>
+
+      {/* Language Selection Modal */}
+      <Modal visible={showLanguageModal} transparent animationType="slide">
+        <View style={styles.modalOverlay}>
+          <View style={styles.languageModal}>
+            <View style={[styles.modalHeader, { flexDirection: flexDirection }]}>
+              <Text style={styles.modalTitle}>{t('selectLanguage')}</Text>
+              <TouchableOpacity onPress={function() { setShowLanguageModal(false); }}>
+                <Ionicons name="close" size={24} color="#333" />
+              </TouchableOpacity>
+            </View>
+            
+            {LANGUAGES.map(function(lang) {
+              var isSelected = locale === lang.code;
+              return (
+                <TouchableOpacity
+                  key={lang.code}
+                  style={[styles.languageOption, isSelected && styles.languageOptionSelected]}
+                  onPress={function() { handleLanguageChange(lang.code); }}
+                >
+                  <Text style={styles.languageFlag}>{lang.flag}</Text>
+                  <Text style={[styles.languageOptionText, isSelected && styles.languageOptionTextSelected]}>
+                    {lang.name}
+                  </Text>
+                  {isSelected && (
+                    <Ionicons name="checkmark-circle" size={24} color="#1976D2" />
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
+var styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f7fa',
@@ -220,11 +290,14 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: '#1976D2',
     padding: 20,
+    alignItems: 'center',
   },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#fff',
+  headerLogo: {
+    width: 150,
+    height: 60,
+  },
+  textRight: {
+    textAlign: 'right',
   },
   section: {
     padding: 16,
@@ -239,6 +312,28 @@ const styles = StyleSheet.create({
     color: '#666',
     marginTop: 4,
     marginBottom: 16,
+  },
+  languageButton: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+    marginTop: 12,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  languageLeft: {
+    alignItems: 'center',
+  },
+  languageText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#1a1a1a',
+    marginLeft: 12,
   },
   loader: {
     height: 200,
@@ -293,7 +388,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   serviceCard: {
-    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
     borderRadius: 12,
@@ -330,6 +424,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
+    marginTop: 12,
   },
   partnerCard: {
     width: (screenWidth - 48) / 3,
@@ -370,35 +465,31 @@ const styles = StyleSheet.create({
     margin: 16,
     borderRadius: 16,
     padding: 20,
+    alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 8,
     elevation: 3,
   },
-  aboutHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  aboutLogo: {
+    width: 120,
+    height: 50,
     marginBottom: 12,
-  },
-  aboutTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#1976D2',
-    marginLeft: 10,
   },
   aboutText: {
     fontSize: 14,
     color: '#666',
     lineHeight: 22,
     marginBottom: 16,
+    textAlign: 'center',
   },
   aboutStats: {
-    flexDirection: 'row',
     justifyContent: 'space-around',
     borderTopWidth: 1,
     borderTopColor: '#f0f0f0',
     paddingTop: 16,
+    width: '100%',
   },
   statItem: {
     alignItems: 'center',
@@ -429,5 +520,51 @@ const styles = StyleSheet.create({
   },
   bottomPadding: {
     height: 24,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  languageModal: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+  },
+  modalHeader: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#1a1a1a',
+  },
+  languageOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    marginBottom: 8,
+    backgroundColor: '#f5f7fa',
+  },
+  languageOptionSelected: {
+    backgroundColor: '#E3F2FD',
+  },
+  languageFlag: {
+    fontSize: 28,
+    marginRight: 16,
+  },
+  languageOptionText: {
+    flex: 1,
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#1a1a1a',
+  },
+  languageOptionTextSelected: {
+    color: '#1976D2',
   },
 });

@@ -17,6 +17,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { format, addDays } from 'date-fns';
 import { useSearchStore } from '../../src/store/searchStore';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
+import { t, useLanguageStore } from '../../src/i18n';
 
 export default function FlightsScreen() {
   const {
@@ -37,6 +38,8 @@ export default function FlightsScreen() {
     setInfants,
     setTripType,
   } = useSearchStore();
+
+  var { locale, isRTL } = useLanguageStore();
 
   const [showDepartPicker, setShowDepartPicker] = useState(false);
   const [showReturnPicker, setShowReturnPicker] = useState(false);

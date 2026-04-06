@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,9 @@ import {
   TouchableOpacity,
   Image,
   TextInput,
-  Platform,
   ActivityIndicator,
   Dimensions,
+  I18nManager,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,26 +17,29 @@ import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { useSearchStore } from '../../src/store/searchStore';
 import { travelpayoutsApi } from '../../src/api/travelpayouts';
+import { t, useLanguageStore } from '../../src/i18n';
 
-const { width } = Dimensions.get('window');
-const CARD_WIDTH = width * 0.7;
+var screenWidth = Dimensions.get('window').width;
+var CARD_WIDTH = screenWidth * 0.7;
 
 export default function HomeScreen() {
-  const router = useRouter();
-  const { origin, destination, setOrigin, setDestination } = useSearchStore();
-  const [flightDeals, setFlightDeals] = useState([]);
-  const [hotelDeals, setHotelDeals] = useState([]);
-  const [loading, setLoading] = useState(true);
+  var router = useRouter();
+  var { origin, destination, setOrigin, setDestination } = useSearchStore();
+  var { locale, isRTL, loadSavedLocale } = useLanguageStore();
+  var [flightDeals, setFlightDeals] = useState([]);
+  var [hotelDeals, setHotelDeals] = useState([]);
+  var [loading, setLoading] = useState(true);
 
-  useEffect(function loadDataEffect() {
+  useEffect(function() {
+    loadSavedLocale();
     loadDeals();
   }, []);
 
   async function loadDeals() {
     try {
       setLoading(true);
-      const flights = await travelpayoutsApi.getPopularFlightDeals();
-      const hotels = await travelpayoutsApi.getHotelDeals();
+      var flights = await travelpayoutsApi.getPopularFlightDeals();
+      var hotels = await travelpayoutsApi.getHotelDeals();
       setFlightDeals(flights.slice(0, 5));
       setHotelDeals(hotels.slice(0, 4));
     } catch (error) {
@@ -61,37 +64,39 @@ export default function HomeScreen() {
   }
 
   function swapCities() {
-    const temp = origin;
+    var temp = origin;
     setOrigin(destination);
     setDestination(temp);
   }
 
+  var flexDirection = isRTL ? 'row-reverse' : 'row';
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Hero Section */}
+        {/* Hero Section with Logo */}
         <View style={styles.heroSection}>
-          <Image
-            source={{ uri: 'https://images.unsplash.com/photo-1519666336592-e225a99dcd2f?w=800' }}
-            style={styles.heroImage}
-          />
-          <View style={styles.heroOverlay}>
-            <Text style={styles.heroTitle}>FlyDoha</Text>
+          <View style={styles.heroContent}>
+            <Image
+              source={require('../../assets/images/flydoha-logo.png')}
+              style={styles.heroLogo}
+              resizeMode="contain"
+            />
             <Text style={styles.heroSubtitle}>
-              Compare flights & hotels from 800+ airlines
+              {t('tagline')}
             </Text>
           </View>
         </View>
 
         {/* Quick Search */}
         <View style={styles.searchCard}>
-          <Text style={styles.searchTitle}>Quick Search</Text>
-          <View style={styles.searchRow}>
+          <Text style={[styles.searchTitle, isRTL && styles.textRight]}>{t('quickSearch')}</Text>
+          <View style={[styles.searchRow, { flexDirection: flexDirection }]}>
             <View style={styles.searchInputContainer}>
               <Ionicons name="location" size={20} color="#1976D2" />
               <TextInput
-                style={styles.searchInput}
-                placeholder="From (e.g., DOH)"
+                style={[styles.searchInput, isRTL && styles.textRight]}
+                placeholder={t('fromCity')}
                 value={origin}
                 onChangeText={setOrigin}
                 autoCapitalize="characters"
@@ -104,8 +109,8 @@ export default function HomeScreen() {
             <View style={styles.searchInputContainer}>
               <Ionicons name="location" size={20} color="#1976D2" />
               <TextInput
-                style={styles.searchInput}
-                placeholder="To (e.g., DXB)"
+                style={[styles.searchInput, isRTL && styles.textRight]}
+                placeholder={t('toCity')}
                 value={destination}
                 onChangeText={setDestination}
                 autoCapitalize="characters"
@@ -115,16 +120,16 @@ export default function HomeScreen() {
           </View>
           <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
             <Ionicons name="search" size={20} color="#fff" />
-            <Text style={styles.searchButtonText}>Search Flights</Text>
+            <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Flight Deals Section */}
         <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Flight Deals</Text>
+          <View style={[styles.sectionHeader, { flexDirection: flexDirection }]}>
+            <Text style={styles.sectionTitle}>{t('flightDeals')}</Text>
             <TouchableOpacity onPress={function() { router.push('/deals'); }}>
-              <Text style={styles.seeAll}>See All</Text>
+              <Text style={styles.seeAll}>{t('seeAll')}</Text>
             </TouchableOpacity>
           </View>
           {loading ? (
@@ -156,10 +161,10 @@ export default function HomeScreen() {
 
         {/* Hotel Deals Section */}
         <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Hotel Deals</Text>
+          <View style={[styles.sectionHeader, { flexDirection: flexDirection }]}>
+            <Text style={styles.sectionTitle}>{t('hotelDeals')}</Text>
             <TouchableOpacity onPress={function() { router.push('/hotels'); }}>
-              <Text style={styles.seeAll}>See All</Text>
+              <Text style={styles.seeAll}>{t('seeAll')}</Text>
             </TouchableOpacity>
           </View>
           {loading ? (
@@ -175,7 +180,7 @@ export default function HomeScreen() {
                   >
                     <Image source={{ uri: hotel.image }} style={styles.hotelImage} />
                     <View style={styles.saveBadge}>
-                      <Text style={styles.saveBadgeText}>Save {hotel.discount}%</Text>
+                      <Text style={styles.saveBadgeText}>{t('save')} {hotel.discount}%</Text>
                     </View>
                     <View style={styles.hotelInfo}>
                       <Text style={styles.hotelName} numberOfLines={1}>{hotel.name}</Text>
@@ -185,7 +190,7 @@ export default function HomeScreen() {
                           return <Ionicons key={i} name="star" size={12} color="#FFD700" />;
                         })}
                       </View>
-                      <View style={styles.priceRow}>
+                      <View style={[styles.priceRow, { flexDirection: flexDirection }]}>
                         <Text style={styles.oldPrice}>${hotel.originalPrice}</Text>
                         <Text style={styles.newPrice}>${hotel.price}</Text>
                       </View>
@@ -199,7 +204,7 @@ export default function HomeScreen() {
 
         {/* Partners Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Trusted Partners</Text>
+          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('trustedPartners')}</Text>
           <View style={styles.partnersGrid}>
             {[
               { name: 'Aviasales', icon: 'airplane-outline' },
@@ -225,45 +230,35 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+var styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    height: 220,
-    position: 'relative',
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
-  },
-  heroOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(25, 118, 210, 0.7)',
-    justifyContent: 'center',
+    backgroundColor: '#1976D2',
+    paddingVertical: 30,
     alignItems: 'center',
   },
-  heroTitle: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 8,
+  heroContent: {
+    alignItems: 'center',
+  },
+  heroLogo: {
+    width: 200,
+    height: 100,
   },
   heroSubtitle: {
     fontSize: 16,
-    color: '#fff',
-    textAlign: 'center',
-    paddingHorizontal: 24,
+    color: 'rgba(255,255,255,0.9)',
+    marginTop: 8,
+  },
+  textRight: {
+    textAlign: 'right',
   },
   searchCard: {
     backgroundColor: '#fff',
     margin: 16,
-    marginTop: -40,
+    marginTop: -20,
     borderRadius: 16,
     padding: 16,
     shadowColor: '#000',
@@ -279,7 +274,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   searchRow: {
-    flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 12,
   },
@@ -322,7 +316,6 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   sectionHeader: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
@@ -440,7 +433,6 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   priceRow: {
-    flexDirection: 'row',
     alignItems: 'center',
     marginTop: 4,
   },
