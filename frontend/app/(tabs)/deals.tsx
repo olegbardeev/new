@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  ImageBackground,
   ActivityIndicator,
   Dimensions,
 } from 'react-native';
@@ -221,15 +222,21 @@ export default function DealsScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      {/* Header with Logo */}
-      <View style={styles.header}>
-        <Image
-          source={require('../../assets/images/flydoha-logo-clean.png')}
-          style={styles.headerLogo}
-          resizeMode="contain"
-        />
-        <Text style={styles.headerSubtitle}>Exclusive offers from trusted partners</Text>
-      </View>
+      {/* Header with Background Image */}
+      <ImageBackground
+        source={require('../../assets/images/header-bg.png')}
+        style={styles.header}
+        resizeMode="cover"
+      >
+        <View style={styles.headerOverlay}>
+          <Image
+            source={require('../../assets/images/flydoha-logo-clean.png')}
+            style={styles.headerLogo}
+            resizeMode="contain"
+          />
+          <Text style={styles.headerSubtitle}>Exclusive offers from trusted partners</Text>
+        </View>
+      </ImageBackground>
 
       {renderTabs()}
 
@@ -270,9 +277,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   header: {
-    backgroundColor: '#1976D2',
+    minHeight: 180,
+  },
+  headerOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 50, 120, 0.35)',
     padding: 20,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   headerLogo: {
     width: 480,

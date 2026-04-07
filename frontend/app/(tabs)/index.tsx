@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  ImageBackground,
   TextInput,
   ActivityIndicator,
   Dimensions,
@@ -74,22 +75,28 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Hero Section with Logo */}
-        <View style={styles.heroSection}>
-          <View style={styles.heroContent}>
-            <Image
-              source={require('../../assets/images/flydoha-logo-clean.png')}
-              style={styles.heroLogo}
-              resizeMode="contain"
-            />
-            <Text style={styles.heroTagline}>
-              Flights & Hotels Worldwide
-            </Text>
-            <Text style={styles.heroSubtitle}>
-              save with top booking platforms
-            </Text>
+        {/* Hero Section with Background Image */}
+        <ImageBackground
+          source={require('../../assets/images/header-bg.png')}
+          style={styles.heroSection}
+          resizeMode="cover"
+        >
+          <View style={styles.heroOverlay}>
+            <View style={styles.heroContent}>
+              <Image
+                source={require('../../assets/images/flydoha-logo-clean.png')}
+                style={styles.heroLogo}
+                resizeMode="contain"
+              />
+              <Text style={styles.heroTagline}>
+                Flights & Hotels Worldwide
+              </Text>
+              <Text style={styles.heroSubtitle}>
+                save with top booking platforms
+              </Text>
+            </View>
           </View>
-        </View>
+        </ImageBackground>
 
         {/* Quick Search */}
         <View style={styles.searchCard}>
@@ -239,9 +246,15 @@ var styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    backgroundColor: '#1976D2',
-    paddingVertical: 40,
+    minHeight: 280,
+    justifyContent: 'center',
+  },
+  heroOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 50, 120, 0.35)',
+    justifyContent: 'center',
     alignItems: 'center',
+    paddingVertical: 30,
   },
   heroContent: {
     alignItems: 'center',
