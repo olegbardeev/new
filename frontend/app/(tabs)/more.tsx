@@ -69,9 +69,16 @@ var PARTNERS = [
 ];
 
 var LANGUAGES = [
-  { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'ar', name: 'العربية', flag: '🇶🇦' },
-  { code: 'zh', name: '中文', flag: '🇨🇳' },
+  { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
+  { code: 'ar', name: 'العربية', nativeName: 'عربي', flag: '🇶🇦' },
+  { code: 'zh', name: '中文', nativeName: '中国人', flag: '🇨🇳' },
+];
+
+var SOCIAL_LINKS = [
+  { name: 'Instagram', icon: 'logo-instagram', url: 'https://www.instagram.com/FlyDoha_Global' },
+  { name: 'Facebook', icon: 'logo-facebook', url: 'https://www.facebook.com/FlyDoha/' },
+  { name: 'X', icon: 'logo-twitter', url: 'https://x.com/FlydohaQA' },
+  { name: 'Telegram', icon: 'paper-plane', url: 'https://t.me/flydoha_travel' },
 ];
 
 export default function MoreScreen() {
@@ -128,29 +135,52 @@ export default function MoreScreen() {
           resizeMode="cover"
         >
           <View style={styles.headerOverlay}>
-            <Image
-              source={require('../../assets/images/flydoha-logo-clean.png')}
-              style={styles.headerLogo}
-              resizeMode="contain"
-            />
+            <View style={styles.glassContainer}>
+              <Image
+                source={require('../../assets/images/flydoha-logo-clean.png')}
+                style={styles.headerLogo}
+                resizeMode="contain"
+              />
+            </View>
           </View>
         </ImageBackground>
 
-        {/* Language Selection */}
+        {/* Language Selection - inline buttons with choose text */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('language')}</Text>
-          <TouchableOpacity
-            style={[styles.languageButton, { flexDirection: flexDirection }]}
-            onPress={function() { setShowLanguageModal(true); }}
-          >
-            <View style={[styles.languageLeft, { flexDirection: flexDirection }]}>
-              <Ionicons name="language" size={24} color="#1976D2" />
-              <Text style={styles.languageText}>
-                {LANGUAGES.find(function(l) { return l.code === locale; })?.name || 'English'}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color="#999" />
-          </TouchableOpacity>
+          <Text style={styles.chooseText}>
+            {locale === 'ar' ? 'يختار' : locale === 'zh' ? '选择' : 'choose'}
+          </Text>
+          <View style={styles.languageRow}>
+            {LANGUAGES.map(function(lang) {
+              var isSelected = locale === lang.code;
+              return (
+                <TouchableOpacity
+                  key={lang.code}
+                  style={[styles.langChip, isSelected && styles.langChipSelected]}
+                  onPress={function() { handleLanguageChange(lang.code); }}
+                >
+                  <Text style={[styles.langChipText, isSelected && styles.langChipTextSelected]}>
+                    {lang.nativeName}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+
+        {/* Social Media Links */}
+        <View style={styles.socialRow}>
+          {SOCIAL_LINKS.map(function(social, index) {
+            return (
+              <TouchableOpacity
+                key={index}
+                style={styles.socialButton}
+                onPress={function() { openLink(social.url); }}
+              >
+                <Ionicons name={social.icon} size={24} color="#1976D2" />
+              </TouchableOpacity>
+            );
+          })}
         </View>
 
         {/* Popular Destinations */}
@@ -314,14 +344,21 @@ var styles = StyleSheet.create({
   },
   headerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.35)',
+    backgroundColor: 'rgba(0, 50, 120, 0.2)',
     padding: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  glassContainer: {
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    borderRadius: 24,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+  },
   headerLogo: {
-    width: 480,
-    height: 200,
+    width: 320,
+    height: 130,
   },
   textRight: {
     textAlign: 'right',
@@ -361,6 +398,58 @@ var styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1a1a1a',
     marginLeft: 12,
+  },
+  chooseText: {
+    fontSize: 28,
+    fontWeight: '300',
+    color: 'rgba(25, 118, 210, 0.25)',
+    textAlign: 'center',
+    letterSpacing: 8,
+    textTransform: 'lowercase',
+    marginBottom: 16,
+  },
+  languageRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 12,
+  },
+  langChip: {
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 24,
+    backgroundColor: '#fff',
+    borderWidth: 2,
+    borderColor: '#E3F2FD',
+  },
+  langChipSelected: {
+    backgroundColor: '#E3F2FD',
+    borderColor: '#1976D2',
+  },
+  langChipText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#1976D2',
+  },
+  langChipTextSelected: {
+    color: '#1976D2',
+    fontWeight: '700',
+  },
+  socialRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+  },
+  socialButton: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: '#E3F2FD',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#BBDEFB',
   },
   loader: {
     height: 200,

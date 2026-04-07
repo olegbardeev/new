@@ -73,6 +73,7 @@ CITY_NAMES = {
     "TAS": {"city": "Tashkent", "country": "Uzbekistan"},
     "EBB": {"city": "Entebbe", "country": "Uganda"},
     "GYD": {"city": "Baku", "country": "Azerbaijan"},
+    "BAK": {"city": "Baku", "country": "Azerbaijan"},
     "THR": {"city": "Tehran", "country": "Iran"},
     "IKA": {"city": "Tehran", "country": "Iran"},
     "LED": {"city": "St. Petersburg", "country": "Russia"},
@@ -97,6 +98,16 @@ CITY_NAMES = {
     "BCN": {"city": "Barcelona", "country": "Spain"},
     "FCO": {"city": "Rome", "country": "Italy"},
     "ZRH": {"city": "Zurich", "country": "Switzerland"},
+    "LKO": {"city": "Lucknow", "country": "India"},
+    "SHJ": {"city": "Sharjah", "country": "UAE"},
+    "AER": {"city": "Sochi", "country": "Russia"},
+    "WAW": {"city": "Warsaw", "country": "Poland"},
+    "TUN": {"city": "Tunis", "country": "Tunisia"},
+    "MSQ": {"city": "Minsk", "country": "Belarus"},
+    "BSZ": {"city": "Batangas", "country": "Philippines"},
+    "AUH": {"city": "Abu Dhabi", "country": "UAE"},
+    "ATQ": {"city": "Amritsar", "country": "India"},
+    "MEL": {"city": "Melbourne", "country": "Australia"},
 }
 
 # Destination images from flydoha.qa
@@ -149,6 +160,16 @@ DESTINATION_IMAGES = {
     "BEY": "https://flydoha.qa/img_city/BEY-new.jpg",
     "AMM": "https://flydoha.qa/img_city/AMM-new.jpg",
     "LHE": "https://flydoha.qa/img_city/LHE-new.jpg",
+    "LKO": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400",
+    "SHJ": "https://flydoha.qa/img_city/SHJ-new.jpg",
+    "AER": "https://images.unsplash.com/photo-1555401337-23ac38e93072?w=400",
+    "WAW": "https://images.unsplash.com/photo-1519197924294-4ba991a11128?w=400",
+    "TUN": "https://images.unsplash.com/photo-1572953109213-3be62398eb95?w=400",
+    "MSQ": "https://images.unsplash.com/photo-1568286574422-ecc07fcee22f?w=400",
+    "BSZ": "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=400",
+    "AUH": "https://flydoha.qa/img_city/AUH-new.jpg",
+    "ATQ": "https://flydoha.qa/img_city/ATQ-new.jpg",
+    "MEL": "https://flydoha.qa/img_city/MEL-new.jpg",
 }
 
 DEFAULT_IMAGE = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400"
