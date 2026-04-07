@@ -83,11 +83,13 @@ export default function HomeScreen() {
         >
           <View style={styles.heroOverlay}>
             <View style={styles.heroContent}>
-              <Image
-                source={require('../../assets/images/flydoha-logo-clean.png')}
-                style={styles.heroLogo}
-                resizeMode="contain"
-              />
+              <View style={styles.glassContainer}>
+                <Image
+                  source={require('../../assets/images/flydoha-logo-clean.png')}
+                  style={styles.heroLogo}
+                  resizeMode="contain"
+                />
+              </View>
               <Text style={styles.heroTagline}>
                 Flights & Hotels Worldwide
               </Text>
@@ -101,12 +103,13 @@ export default function HomeScreen() {
         {/* Quick Search */}
         <View style={styles.searchCard}>
           <Text style={[styles.searchTitle, isRTL && styles.textRight]}>{t('quickSearch')}</Text>
-          <View style={[styles.searchRow, { flexDirection: flexDirection }]}>
+          <View style={styles.searchFields}>
             <View style={styles.searchInputContainer}>
-              <Ionicons name="location" size={20} color="#1976D2" />
+              <Ionicons name="airplane-outline" size={20} color="#1976D2" />
               <TextInput
-                style={[styles.searchInput, isRTL && styles.textRight]}
+                style={[styles.searchInput, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
                 placeholder={t('fromCity')}
+                placeholderTextColor="#999"
                 value={origin}
                 onChangeText={setOrigin}
                 autoCapitalize="characters"
@@ -114,13 +117,14 @@ export default function HomeScreen() {
               />
             </View>
             <TouchableOpacity style={styles.swapButton} onPress={swapCities}>
-              <Ionicons name="swap-horizontal" size={20} color="#1976D2" />
+              <Ionicons name="swap-vertical" size={22} color="#1976D2" />
             </TouchableOpacity>
             <View style={styles.searchInputContainer}>
-              <Ionicons name="location" size={20} color="#1976D2" />
+              <Ionicons name="location-outline" size={20} color="#1976D2" />
               <TextInput
-                style={[styles.searchInput, isRTL && styles.textRight]}
+                style={[styles.searchInput, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
                 placeholder={t('toCity')}
+                placeholderTextColor="#999"
                 value={destination}
                 onChangeText={setDestination}
                 autoCapitalize="characters"
@@ -251,7 +255,7 @@ var styles = StyleSheet.create({
   },
   heroOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.35)',
+    backgroundColor: 'rgba(0, 50, 120, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 30,
@@ -259,9 +263,16 @@ var styles = StyleSheet.create({
   heroContent: {
     alignItems: 'center',
   },
+  glassContainer: {
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    borderRadius: 24,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+  },
   heroLogo: {
-    width: 560,
-    height: 280,
+    width: 320,
+    height: 130,
   },
   heroTagline: {
     fontSize: 18,
@@ -298,30 +309,40 @@ var styles = StyleSheet.create({
     color: '#1a1a1a',
     marginBottom: 12,
   },
-  searchRow: {
-    alignItems: 'center',
+  searchFields: {
     marginBottom: 12,
   },
   searchInputContainer: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#f5f7fa',
     borderRadius: 8,
     paddingHorizontal: 12,
-    height: 48,
+    height: 52,
+    marginBottom: 8,
   },
   searchInput: {
     flex: 1,
-    marginLeft: 8,
+    marginLeft: 10,
     fontSize: 16,
     color: '#1a1a1a',
   },
   swapButton: {
-    width: 40,
-    height: 40,
+    position: 'absolute',
+    right: 12,
+    top: 20,
+    backgroundColor: '#fff',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    zIndex: 1,
   },
   searchButton: {
     backgroundColor: '#1976D2',

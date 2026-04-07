@@ -110,11 +110,13 @@ export default function HotelsScreen() {
           resizeMode="cover"
         >
           <View style={styles.headerOverlay}>
-            <Image
-              source={require('../../assets/images/flydoha-logo-clean.png')}
-              style={styles.headerLogo}
-              resizeMode="contain"
-            />
+            <View style={styles.glassContainer}>
+              <Image
+                source={require('../../assets/images/flydoha-logo-clean.png')}
+                style={styles.headerLogo}
+                resizeMode="contain"
+              />
+            </View>
             <Text style={styles.headerSubtitle}>Best hotel rates from Agoda & more</Text>
           </View>
         </ImageBackground>
@@ -407,15 +409,22 @@ const styles = StyleSheet.create({
   },
   headerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.35)',
+    backgroundColor: 'rgba(0, 50, 120, 0.2)',
     padding: 20,
     paddingBottom: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  glassContainer: {
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    borderRadius: 24,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+  },
   headerLogo: {
-    width: 480,
-    height: 200,
+    width: 320,
+    height: 130,
   },
   headerSubtitle: {
     fontSize: 14,
