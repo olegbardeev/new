@@ -94,7 +94,7 @@ export default function FlightsScreen() {
       tripType === 'roundtrip' ? returnDate : undefined
     );
     try {
-      await Linking.openURL(url);
+      router.push('/browser?url=' + encodeURIComponent(url));
     } catch (error) {
       console.error('Error opening link:', error);
     }
@@ -102,7 +102,7 @@ export default function FlightsScreen() {
 
   async function openDealLink(deal) {
     try {
-      await Linking.openURL(deal.link);
+      router.push('/browser?url=' + encodeURIComponent(deal.link));
     } catch (error) {
       console.error('Error opening deal link:', error);
     }
@@ -320,7 +320,7 @@ export default function FlightsScreen() {
                       departDate,
                       tripType === 'roundtrip' ? returnDate : undefined
                     );
-                    Linking.openURL(url);
+                    router.push('/browser?url=' + encodeURIComponent(url));
                   }}
                 >
                   <Ionicons name="airplane" size={20} color="#fff" />

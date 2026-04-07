@@ -59,7 +59,7 @@ export default function HotelsScreen() {
     var url = 'https://www.agoda.com/search?city=' + encodeURIComponent(destination) + '&checkIn=' + checkIn + '&checkOut=' + checkOut + '&rooms=' + rooms + '&adults=' + guests + '&cid=' + AFFILIATE_CONFIG.AGODA_CID;
     
     try {
-      await Linking.openURL(url);
+      router.push('/browser?url=' + encodeURIComponent(url));
     } catch (error) {
       console.error('Error opening Agoda:', error);
     }
@@ -67,7 +67,7 @@ export default function HotelsScreen() {
 
   async function openHotelDeal(hotel) {
     try {
-      await Linking.openURL(hotel.link);
+      router.push('/browser?url=' + encodeURIComponent(hotel.link));
     } catch (error) {
       console.error('Error opening hotel link:', error);
     }

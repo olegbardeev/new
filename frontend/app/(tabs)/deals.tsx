@@ -12,12 +12,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
+import { useRouter } from 'expo-router';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
 
 var screenWidth = Dimensions.get('window').width;
 
 export default function DealsScreen() {
+  var router = useRouter();
   var { locale, isRTL } = useLanguageStore();
   var [activeTab, setActiveTab] = useState('flights');
   var [flightDeals, setFlightDeals] = useState([]);
@@ -47,7 +49,7 @@ export default function DealsScreen() {
 
   async function openLink(url) {
     try {
-      await Linking.openURL(url);
+      router.push('/browser?url=' + encodeURIComponent(url));
     } catch (error) {
       console.error('Error opening link:', error);
     }
@@ -105,7 +107,7 @@ export default function DealsScreen() {
                 <Text style={styles.flightAirline}>{deal.airline}</Text>
                 <View style={styles.flightPriceRow}>
                   <Text style={styles.flightPrice}>${deal.price}</Text>
-                  <TouchableOpacity style={styles.bookNowButton}>
+                  <TouchableOpacity style={styles.bookNowButton} onPress={function() { openLink(deal.link); }}>
                     <Text style={styles.bookNowText}>Book Now</Text>
                     <Ionicons name="arrow-forward" size={14} color="#fff" />
                   </TouchableOpacity>
@@ -203,7 +205,7 @@ export default function DealsScreen() {
                     <Text style={styles.packagePrice}>${pkg.price}</Text>
                     <Text style={styles.perPerson}>/person</Text>
                   </View>
-                  <TouchableOpacity style={styles.bookPackageButton}>
+                  <TouchableOpacity style={styles.bookPackageButton} onPress={function() { openLink(pkg.link); }}>
                     <Text style={styles.bookPackageText}>Book Now</Text>
                   </TouchableOpacity>
                 </View>

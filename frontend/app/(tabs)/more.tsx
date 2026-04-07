@@ -103,7 +103,8 @@ export default function MoreScreen() {
         router.push(route);
         return;
       }
-      await Linking.openURL(url);
+      // Open external links in in-app browser
+      router.push('/browser?url=' + encodeURIComponent(url));
     } catch (error) {
       console.error('Error opening link:', error);
     }

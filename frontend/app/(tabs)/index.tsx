@@ -57,7 +57,7 @@ export default function HomeScreen() {
 
   async function openAffiliateLink(url) {
     try {
-      await Linking.openURL(url);
+      router.push('/browser?url=' + encodeURIComponent(url));
     } catch (error) {
       console.error('Error opening link:', error);
     }
