@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/flights", tags=["flights"])
 
 # Travelpayouts configuration
-TRAVELPAYOUTS_TOKEN = "5765bf3c0751af498ff20ca735acb135"
+TRAVELPAYOUTS_TOKEN = "8fea19c0835b386e14d73d698bdb0b28"
 TRAVELPAYOUTS_MARKER = "338014"
 TRAVELPAYOUTS_BASE = "https://api.travelpayouts.com"
 
@@ -69,6 +69,34 @@ CITY_NAMES = {
     "BLR": {"city": "Bangalore", "country": "India"},
     "DAC": {"city": "Dhaka", "country": "Bangladesh"},
     "KTM": {"city": "Kathmandu", "country": "Nepal"},
+    "MOW": {"city": "Moscow", "country": "Russia"},
+    "TAS": {"city": "Tashkent", "country": "Uzbekistan"},
+    "EBB": {"city": "Entebbe", "country": "Uganda"},
+    "GYD": {"city": "Baku", "country": "Azerbaijan"},
+    "THR": {"city": "Tehran", "country": "Iran"},
+    "IKA": {"city": "Tehran", "country": "Iran"},
+    "LED": {"city": "St. Petersburg", "country": "Russia"},
+    "ALA": {"city": "Almaty", "country": "Kazakhstan"},
+    "NQZ": {"city": "Astana", "country": "Kazakhstan"},
+    "TBS": {"city": "Tbilisi", "country": "Georgia"},
+    "EVN": {"city": "Yerevan", "country": "Armenia"},
+    "JNB": {"city": "Johannesburg", "country": "South Africa"},
+    "CPT": {"city": "Cape Town", "country": "South Africa"},
+    "MNL": {"city": "Manila", "country": "Philippines"},
+    "HAN": {"city": "Hanoi", "country": "Vietnam"},
+    "SGN": {"city": "Ho Chi Minh City", "country": "Vietnam"},
+    "PEK": {"city": "Beijing", "country": "China"},
+    "PVG": {"city": "Shanghai", "country": "China"},
+    "HKG": {"city": "Hong Kong", "country": "China"},
+    "ICN": {"city": "Seoul", "country": "South Korea"},
+    "SYD": {"city": "Sydney", "country": "Australia"},
+    "JFK": {"city": "New York", "country": "USA"},
+    "LAX": {"city": "Los Angeles", "country": "USA"},
+    "FRA": {"city": "Frankfurt", "country": "Germany"},
+    "AMS": {"city": "Amsterdam", "country": "Netherlands"},
+    "BCN": {"city": "Barcelona", "country": "Spain"},
+    "FCO": {"city": "Rome", "country": "Italy"},
+    "ZRH": {"city": "Zurich", "country": "Switzerland"},
 }
 
 # Destination images
@@ -379,26 +407,38 @@ async def get_popular_destinations(
         {"origin": origin, "currency": currency}
     )
     
-    if api_data and isinstance(api_data, dict) and len(api_data) > 0:
-        # Check if it's actual route data (not error)
-        destinations = []
-        for code, info in api_data.items():
-            if not isinstance(info, dict):
-                continue
-            city_info = CITY_NAMES.get(code, {"city": code, "country": "Unknown"})
-            price = info.get("price")
-            destinations.append({
-                "city": city_info["city"],
-                "country": city_info["country"],
-                "code": code,
-                "image": get_destination_image(code),
-                "price": price,
-                "link": generate_flight_deeplink(origin, code),
-            })
+    if api_data and isinstance(api_data, dict):
+        # Handle the {data: {CODE: {...}}} format from /v1/city-directions
+        routes_data = api_data.get("data", api_data)
         
-        if destinations:
-            logger.info(f"Returning {len(destinations)} API destinations")
-            return {"success": True, "destinations": destinations, "source": "api"}
+        if isinstance(routes_data, dict) and len(routes_data) > 0:
+            destinations = []
+            for code, info in routes_data.items():
+                if not isinstance(info, dict):
+                    continue
+                city_info = CITY_NAMES.get(code, {"city": code, "country": "Unknown"})
+                price = info.get("price")
+                airline_code = info.get("airline", "")
+                depart_date = ""
+                if info.get("departure_at"):
+                    try:
+                        dt = datetime.fromisoformat(info["departure_at"].replace("Z", "+00:00"))
+                        depart_date = dt.strftime("%Y-%m-%d")
+                    except Exception:
+                        pass
+                destinations.append({
+                    "city": city_info["city"],
+                    "country": city_info["country"],
+                    "code": code,
+                    "image": get_destination_image(code),
+                    "price": price,
+                    "airline": get_airline_name(airline_code),
+                    "link": generate_flight_deeplink(origin, code, depart_date),
+                })
+            
+            if destinations:
+                logger.info(f"Returning {len(destinations)} API destinations")
+                return {"success": True, "destinations": destinations, "source": "api"}
     
     # Fallback to curated destinations
     curated_destinations = [
