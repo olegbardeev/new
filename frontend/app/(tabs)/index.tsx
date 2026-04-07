@@ -78,7 +78,7 @@ export default function HomeScreen() {
         <View style={styles.heroSection}>
           <View style={styles.heroContent}>
             <Image
-              source={require('../../assets/images/flydoha-logo.png')}
+              source={require('../../assets/images/flydoha-logo-clean.png')}
               style={styles.heroLogo}
               resizeMode="contain"
             />
@@ -247,8 +247,8 @@ var styles = StyleSheet.create({
     alignItems: 'center',
   },
   heroLogo: {
-    width: 280,
-    height: 140,
+    width: 560,
+    height: 280,
   },
   heroTagline: {
     fontSize: 18,

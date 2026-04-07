@@ -122,7 +122,7 @@ export default function MoreScreen() {
         {/* Header with Logo */}
         <View style={styles.header}>
           <Image
-            source={require('../../assets/images/flydoha-logo.png')}
+            source={require('../../assets/images/flydoha-logo-clean.png')}
             style={styles.headerLogo}
             resizeMode="contain"
           />
@@ -228,7 +228,7 @@ export default function MoreScreen() {
         {/* About Section */}
         <View style={styles.aboutSection}>
           <Image
-            source={require('../../assets/images/flydoha-logo.png')}
+            source={require('../../assets/images/flydoha-logo-clean.png')}
             style={styles.aboutLogo}
             resizeMode="contain"
           />
@@ -307,8 +307,8 @@ var styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerLogo: {
-    width: 240,
-    height: 100,
+    width: 480,
+    height: 200,
   },
   textRight: {
     textAlign: 'right',

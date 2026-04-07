@@ -105,7 +105,7 @@ export default function HotelsScreen() {
         {/* Header with Logo */}
         <View style={styles.header}>
           <Image
-            source={require('../../assets/images/flydoha-logo.png')}
+            source={require('../../assets/images/flydoha-logo-clean.png')}
             style={styles.headerLogo}
             resizeMode="contain"
           />
@@ -402,8 +402,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerLogo: {
-    width: 240,
-    height: 100,
+    width: 480,
+    height: 200,
   },
   headerSubtitle: {
     fontSize: 14,

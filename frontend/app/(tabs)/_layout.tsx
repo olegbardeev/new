@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { t, useLanguageStore } from '../../src/i18n';
 
 function TabBarIcon(props) {
-  return <Ionicons size={props.size || 24} {...props} />;
+  return <Ionicons size={props.size || 22} {...props} />;
 }
 
 export default function TabLayout() {
@@ -21,17 +21,34 @@ export default function TabLayout() {
           backgroundColor: '#fff',
           borderTopWidth: 1,
           borderTopColor: '#e0e0e0',
-          height: Platform.OS === 'ios' ? 85 : 60,
-          paddingBottom: Platform.OS === 'ios' ? 25 : 5,
-          paddingTop: 5,
+          ...Platform.select({
+            ios: { height: 88, paddingBottom: 28 },
+            android: { height: 64, paddingBottom: 8 },
+            web: { height: 56, paddingBottom: 2, paddingTop: 2 },
+          }),
+          paddingTop: 4,
         },
         tabBarLabelStyle: {
           fontSize: 10,
           fontWeight: '600',
-          marginTop: 2,
+          ...Platform.select({
+            ios: { marginBottom: 0 },
+            android: { marginBottom: 2 },
+            web: { marginBottom: 0, marginTop: -2, lineHeight: 12 },
+          }),
         },
         tabBarIconStyle: {
+          marginTop: 2,
           marginBottom: 0,
+          ...Platform.select({
+            web: { marginBottom: -4 },
+          }),
+        },
+        tabBarItemStyle: {
+          paddingVertical: 2,
+          ...Platform.select({
+            web: { paddingTop: 4, paddingBottom: 4 },
+          }),
         },
       }}
     >
