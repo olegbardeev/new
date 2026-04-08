@@ -77,7 +77,7 @@ var LANGUAGES = [
 var SOCIAL_LINKS = [
   { name: 'Instagram', icon: 'logo-instagram', url: 'https://www.instagram.com/FlyDoha_Global' },
   { name: 'Facebook', icon: 'logo-facebook', url: 'https://www.facebook.com/FlyDoha/' },
-  { name: 'X', icon: 'logo-twitter', url: 'https://x.com/FlydohaQA' },
+  { name: 'X', icon: 'x-logo', url: 'https://x.com/FlydohaQA' },
   { name: 'Telegram', icon: 'paper-plane', url: 'https://t.me/flydoha_travel' },
 ];
 
@@ -177,7 +177,11 @@ export default function MoreScreen() {
                 style={styles.socialButton}
                 onPress={function() { openLink(social.url); }}
               >
-                <Ionicons name={social.icon} size={24} color="#1976D2" />
+                {social.icon === 'x-logo' ? (
+                  <Text style={styles.xIcon}>X</Text>
+                ) : (
+                  <Ionicons name={social.icon} size={24} color="#1976D2" />
+                )}
               </TouchableOpacity>
             );
           })}
@@ -356,21 +360,21 @@ var styles = StyleSheet.create({
   },
   headerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.2)',
+    backgroundColor: 'transparent',
     padding: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
   glassContainer: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    borderRadius: 24,
-    padding: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    borderRadius: 20,
+    padding: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 320,
-    height: 130,
+    width: 210,
+    height: 210,
   },
   textRight: {
     textAlign: 'right',
@@ -462,6 +466,11 @@ var styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#BBDEFB',
+  },
+  xIcon: {
+    fontSize: 22,
+    fontWeight: '900',
+    color: '#1976D2',
   },
   loader: {
     height: 200,

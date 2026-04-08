@@ -289,15 +289,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   glassContainer: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    borderRadius: 24,
-    padding: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    borderRadius: 20,
+    padding: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 320,
-    height: 130,
+    width: 210,
+    height: 210,
   },
   headerSubtitle: {
     fontSize: 14,
