@@ -137,7 +137,7 @@ export default function MoreScreen() {
           <View style={styles.headerOverlay}>
             <View style={styles.glassContainer}>
               <Image
-                source={require('../../assets/images/flydoha-logo-clean.png')}
+                source={require('../../assets/images/flydoha-logo-white.png')}
                 style={styles.headerLogo}
                 resizeMode="contain"
               />
@@ -212,6 +212,18 @@ export default function MoreScreen() {
                   </TouchableOpacity>
                 );
               })}
+              {destinations.length % 2 !== 0 && (
+                <TouchableOpacity
+                  style={styles.destCard}
+                  onPress={function() { openLink('https://aviasales.tpm.li/xnd9Kxd1'); }}
+                >
+                  <View style={styles.exploreCard}>
+                    <Ionicons name="globe-outline" size={32} color="#1976D2" />
+                    <Text style={styles.exploreText}>{t('seeAll')}</Text>
+                    <Ionicons name="arrow-forward" size={18} color="#1976D2" />
+                  </View>
+                </TouchableOpacity>
+              )}
             </View>
           )}
         </View>
@@ -488,6 +500,20 @@ var styles = StyleSheet.create({
   destCountry: {
     color: 'rgba(255,255,255,0.8)',
     fontSize: 12,
+  },
+  exploreCard: {
+    flex: 1,
+    backgroundColor: '#E3F2FD',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 12,
+    height: '100%',
+  },
+  exploreText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#1976D2',
+    marginVertical: 6,
   },
   destPriceTag: {
     position: 'absolute',

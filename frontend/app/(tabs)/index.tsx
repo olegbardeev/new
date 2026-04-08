@@ -85,7 +85,7 @@ export default function HomeScreen() {
             <View style={styles.heroContent}>
               <View style={styles.glassContainer}>
                 <Image
-                  source={require('../../assets/images/flydoha-logo-clean.png')}
+                  source={require('../../assets/images/flydoha-logo-white.png')}
                   style={styles.heroLogo}
                   resizeMode="contain"
                 />

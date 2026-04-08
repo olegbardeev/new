@@ -112,7 +112,7 @@ export default function HotelsScreen() {
           <View style={styles.headerOverlay}>
             <View style={styles.glassContainer}>
               <Image
-                source={require('../../assets/images/flydoha-logo-clean.png')}
+                source={require('../../assets/images/flydoha-logo-white.png')}
                 style={styles.headerLogo}
                 resizeMode="contain"
               />
