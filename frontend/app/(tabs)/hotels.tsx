@@ -117,18 +117,16 @@ export default function HotelsScreen() {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.headerSubtitle}>Best hotel rates from Agoda & more</Text>
-          </View>
-        </ImageBackground>
+            <Text style={styles.headerSubtitle}>{t('bestHotelRates')}</Text>
 
-        {/* Search Form */}
-        <View style={styles.searchForm}>
+            {/* Search Form - Glass */}
+            <View style={styles.searchForm}>
           {/* Destination */}
           <View style={styles.inputContainer}>
             <Ionicons name="location-outline" size={20} color="#1976D2" />
             <TextInput
               style={styles.input}
-              placeholder="Where are you going?"
+              placeholder={t('whereGoing')}
               value={destination}
               onChangeText={setDestination}
             />
@@ -142,7 +140,7 @@ export default function HotelsScreen() {
             >
               <Ionicons name="calendar-outline" size={20} color="#1976D2" />
               <View style={styles.dateContent}>
-                <Text style={styles.dateLabel}>Check-in</Text>
+                <Text style={styles.dateLabel}>{t('checkIn')}</Text>
                 <Text style={styles.dateValue}>{format(checkInDate, 'MMM dd')}</Text>
               </View>
             </TouchableOpacity>
@@ -152,7 +150,7 @@ export default function HotelsScreen() {
             >
               <Ionicons name="calendar-outline" size={20} color="#1976D2" />
               <View style={styles.dateContent}>
-                <Text style={styles.dateLabel}>Check-out</Text>
+                <Text style={styles.dateLabel}>{t('checkOut')}</Text>
                 <Text style={styles.dateValue}>{format(checkOutDate, 'MMM dd')}</Text>
               </View>
             </TouchableOpacity>
@@ -165,7 +163,7 @@ export default function HotelsScreen() {
           >
             <Ionicons name="people-outline" size={20} color="#1976D2" />
             <Text style={styles.guestsText}>
-              {guests} Guest{guests > 1 ? 's' : ''}, {rooms} Room{rooms > 1 ? 's' : ''}
+              {guests} {guests > 1 ? t('guests') : t('guest')}, {rooms} {rooms > 1 ? t('rooms') : t('room')}
             </Text>
             <Ionicons name="chevron-down" size={20} color="#666" />
           </TouchableOpacity>
@@ -177,14 +175,16 @@ export default function HotelsScreen() {
             disabled={!destination}
           >
             <Ionicons name="search" size={20} color="#fff" />
-            <Text style={styles.searchButtonText}>Search Hotels</Text>
+            <Text style={styles.searchButtonText}>{t('searchHotels')}</Text>
           </TouchableOpacity>
-        </View>
+            </View>
+          </View>
+        </ImageBackground>
 
         {/* Hotel Deals */}
         <View style={styles.dealsSection}>
-          <Text style={styles.dealsSectionTitle}>Hotel Deals of the Day</Text>
-          <Text style={styles.dealsSectionSubtitle}>Handpicked luxury stays at unbeatable prices</Text>
+          <Text style={styles.dealsSectionTitle}>{t('hotelDealsOfDay')}</Text>
+          <Text style={styles.dealsSectionSubtitle}>{t('handpickedStays')}</Text>
           
           {loading ? (
             <ActivityIndicator size="large" color="#1976D2" style={styles.loader} />
@@ -262,7 +262,7 @@ export default function HotelsScreen() {
           <View style={styles.modalOverlay}>
             <View style={styles.datePickerModal}>
               <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>Check-in Date</Text>
+                <Text style={styles.modalTitle}>{t('checkIn')}</Text>
                 <TouchableOpacity onPress={function() { setShowCheckInPicker(false); }}>
                   <Ionicons name="close" size={24} color="#333" />
                 </TouchableOpacity>
@@ -288,7 +288,7 @@ export default function HotelsScreen() {
           <View style={styles.modalOverlay}>
             <View style={styles.datePickerModal}>
               <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>Check-out Date</Text>
+                <Text style={styles.modalTitle}>{t('checkOut')}</Text>
                 <TouchableOpacity onPress={function() { setShowCheckOutPicker(false); }}>
                   <Ionicons name="close" size={24} color="#333" />
                 </TouchableOpacity>
@@ -335,7 +335,7 @@ export default function HotelsScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.guestsModal}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Guests & Rooms</Text>
+              <Text style={styles.modalTitle}>{t('guests')} & {t('rooms')}</Text>
               <TouchableOpacity onPress={function() { setShowGuestsModal(false); }}>
                 <Ionicons name="close" size={24} color="#333" />
               </TouchableOpacity>
@@ -432,16 +432,11 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   searchForm: {
-    backgroundColor: 'rgba(255, 255, 255, 0.75)',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     marginHorizontal: 16,
-    marginTop: -24,
+    marginTop: 16,
     borderRadius: 16,
     padding: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 5,
   },
   inputContainer: {
     flexDirection: 'row',

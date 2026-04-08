@@ -152,12 +152,10 @@ export default function FlightsScreen() {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.headerSubtitle}>Compare 800+ airlines worldwide</Text>
-          </View>
-        </ImageBackground>
+            <Text style={styles.headerSubtitle}>{t('compare800Airlines')}</Text>
 
-        {/* Search Form */}
-        <View style={styles.searchForm}>
+            {/* Search Form - Glass */}
+            <View style={styles.searchForm}>
           {/* Trip Type Toggle */}
           <View style={styles.tripTypeContainer}>
             <TouchableOpacity
@@ -165,7 +163,7 @@ export default function FlightsScreen() {
               onPress={function() { setTripType('roundtrip'); }}
             >
               <Text style={[styles.tripTypeText, tripType === 'roundtrip' && styles.tripTypeTextActive]}>
-                Round Trip
+                {t('roundTrip')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -173,7 +171,7 @@ export default function FlightsScreen() {
               onPress={function() { setTripType('oneway'); }}
             >
               <Text style={[styles.tripTypeText, tripType === 'oneway' && styles.tripTypeTextActive]}>
-                One Way
+                {t('oneWay')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -184,7 +182,7 @@ export default function FlightsScreen() {
               <Ionicons name="airplane-outline" size={20} color="#1976D2" />
               <TextInput
                 style={styles.input}
-                placeholder="From (IATA)"
+                placeholder={t('fromIATA')}
                 value={origin}
                 onChangeText={setOrigin}
                 autoCapitalize="characters"
@@ -198,7 +196,7 @@ export default function FlightsScreen() {
               <Ionicons name="location-outline" size={20} color="#1976D2" />
               <TextInput
                 style={styles.input}
-                placeholder="To (IATA)"
+                placeholder={t('toIATA')}
                 value={destination}
                 onChangeText={setDestination}
                 autoCapitalize="characters"
@@ -215,7 +213,7 @@ export default function FlightsScreen() {
             >
               <Ionicons name="calendar-outline" size={20} color="#1976D2" />
               <View style={styles.dateContent}>
-                <Text style={styles.dateLabel}>Depart</Text>
+                <Text style={styles.dateLabel}>{t('depart')}</Text>
                 <Text style={styles.dateValue}>{format(departDate, 'MMM dd, yyyy')}</Text>
               </View>
             </TouchableOpacity>
@@ -226,7 +224,7 @@ export default function FlightsScreen() {
               >
                 <Ionicons name="calendar-outline" size={20} color="#1976D2" />
                 <View style={styles.dateContent}>
-                  <Text style={styles.dateLabel}>Return</Text>
+                  <Text style={styles.dateLabel}>{t('return')}</Text>
                   <Text style={styles.dateValue}>{format(returnDate, 'MMM dd, yyyy')}</Text>
                 </View>
               </TouchableOpacity>
@@ -240,7 +238,7 @@ export default function FlightsScreen() {
           >
             <Ionicons name="people-outline" size={20} color="#1976D2" />
             <Text style={styles.passengersText}>
-              {totalPassengers} Passenger{totalPassengers > 1 ? 's' : ''}
+              {totalPassengers} {totalPassengers > 1 ? t('passengers') : t('passenger')}
             </Text>
             <Ionicons name="chevron-down" size={20} color="#666" />
           </TouchableOpacity>
@@ -256,11 +254,13 @@ export default function FlightsScreen() {
             ) : (
               <View style={styles.searchButtonContent}>
                 <Ionicons name="search" size={20} color="#fff" />
-                <Text style={styles.searchButtonText}>Search Flights</Text>
+                <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
               </View>
             )}
           </TouchableOpacity>
-        </View>
+            </View>
+          </View>
+        </ImageBackground>
 
         {/* Search Results */}
         {hasSearched && (
@@ -347,7 +347,7 @@ export default function FlightsScreen() {
         {/* Flight Deals */}
         {!hasSearched && (
           <View style={styles.dealsSection}>
-            <Text style={styles.dealsSectionTitle}>Today's Flight Deals</Text>
+            <Text style={styles.dealsSectionTitle}>{t('todaysFlightDeals')}</Text>
             {flightDeals.map(function(deal, index) {
               return (
                 <TouchableOpacity
@@ -574,16 +574,11 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   searchForm: {
-    backgroundColor: 'rgba(255, 255, 255, 0.75)',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     marginHorizontal: 16,
-    marginTop: -24,
+    marginTop: 16,
     borderRadius: 16,
     padding: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 5,
   },
   tripTypeContainer: {
     flexDirection: 'row',

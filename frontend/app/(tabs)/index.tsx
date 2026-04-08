@@ -91,52 +91,52 @@ export default function HomeScreen() {
                 />
               </View>
               <Text style={styles.heroTagline}>
-                Flights & Hotels Worldwide
+                {t('flightsHotelsWorldwide')}
               </Text>
               <Text style={styles.heroSubtitle}>
-                save with top booking platforms
+                {t('compareFlightsHotels')}
               </Text>
+            </View>
+
+            {/* Separated Search Boxes */}
+            <View style={styles.searchArea}>
+              <Text style={[styles.searchTitle, isRTL && styles.textRight]}>{t('quickSearch')}</Text>
+              <View style={styles.glassInput}>
+                <Ionicons name="airplane-outline" size={20} color="#1976D2" />
+                <TextInput
+                  style={[styles.searchInputText, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
+                  placeholder={t('fromCity')}
+                  placeholderTextColor="rgba(0,0,0,0.5)"
+                  value={origin}
+                  onChangeText={setOrigin}
+                  autoCapitalize="characters"
+                  maxLength={3}
+                />
+              </View>
+              <View style={styles.swapRow}>
+                <TouchableOpacity style={styles.swapBtn} onPress={swapCities}>
+                  <Ionicons name="swap-vertical" size={20} color="#1976D2" />
+                </TouchableOpacity>
+              </View>
+              <View style={styles.glassInput}>
+                <Ionicons name="location-outline" size={20} color="#1976D2" />
+                <TextInput
+                  style={[styles.searchInputText, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
+                  placeholder={t('toCity')}
+                  placeholderTextColor="rgba(0,0,0,0.5)"
+                  value={destination}
+                  onChangeText={setDestination}
+                  autoCapitalize="characters"
+                  maxLength={3}
+                />
+              </View>
+              <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+                <Ionicons name="search" size={20} color="#fff" />
+                <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
+              </TouchableOpacity>
             </View>
           </View>
         </ImageBackground>
-
-        {/* Quick Search */}
-        <View style={styles.searchCard}>
-          <Text style={[styles.searchTitle, isRTL && styles.textRight]}>{t('quickSearch')}</Text>
-          <View style={styles.searchFields}>
-            <View style={styles.searchInputContainer}>
-              <Ionicons name="airplane-outline" size={20} color="#1976D2" />
-              <TextInput
-                style={[styles.searchInput, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
-                placeholder={t('fromCity')}
-                placeholderTextColor="#999"
-                value={origin}
-                onChangeText={setOrigin}
-                autoCapitalize="characters"
-                maxLength={3}
-              />
-            </View>
-            <TouchableOpacity style={styles.swapButton} onPress={swapCities}>
-              <Ionicons name="swap-vertical" size={22} color="#1976D2" />
-            </TouchableOpacity>
-            <View style={styles.searchInputContainer}>
-              <Ionicons name="location-outline" size={20} color="#1976D2" />
-              <TextInput
-                style={[styles.searchInput, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
-                placeholder={t('toCity')}
-                placeholderTextColor="#999"
-                value={destination}
-                onChangeText={setDestination}
-                autoCapitalize="characters"
-                maxLength={3}
-              />
-            </View>
-          </View>
-          <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
-            <Ionicons name="search" size={20} color="#fff" />
-            <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
-          </TouchableOpacity>
-        </View>
 
         {/* Flight Deals Section */}
         <View style={styles.section}>
@@ -250,12 +250,12 @@ var styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    minHeight: 280,
+    minHeight: 580,
     justifyContent: 'center',
   },
   heroOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.2)',
+    backgroundColor: 'rgba(0, 50, 120, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 30,
@@ -278,11 +278,11 @@ var styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#fff',
-    marginTop: 16,
+    marginTop: 12,
     textAlign: 'center',
   },
   heroSubtitle: {
-    fontSize: 14,
+    fontSize: 13,
     color: 'rgba(255,255,255,0.85)',
     marginTop: 4,
     textAlign: 'center',
@@ -291,66 +291,54 @@ var styles = StyleSheet.create({
   textRight: {
     textAlign: 'right',
   },
-  searchCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.75)',
-    margin: 16,
-    marginTop: -20,
-    borderRadius: 16,
-    padding: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 5,
+  searchArea: {
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: 16,
   },
   searchTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#0D47A1',
-    marginBottom: 12,
+    color: '#fff',
+    marginBottom: 10,
   },
-  searchFields: {
-    marginBottom: 12,
-  },
-  searchInputContainer: {
+  glassInput: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f5f7fa',
-    borderRadius: 8,
-    paddingHorizontal: 12,
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
     height: 52,
     marginBottom: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
   },
-  searchInput: {
+  searchInputText: {
     flex: 1,
     marginLeft: 10,
     fontSize: 16,
     color: '#1a1a1a',
   },
-  swapButton: {
-    position: 'absolute',
-    right: 12,
-    top: 20,
-    backgroundColor: '#fff',
+  swapRow: {
+    alignItems: 'center',
+    marginVertical: 2,
+  },
+  swapBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
     width: 36,
     height: 36,
     borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    zIndex: 1,
   },
   searchButton: {
     backgroundColor: '#1976D2',
-    borderRadius: 8,
+    borderRadius: 14,
     height: 48,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 4,
   },
   searchButtonText: {
     color: '#fff',

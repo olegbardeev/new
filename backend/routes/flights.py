@@ -133,7 +133,7 @@ DESTINATION_IMAGES = {
     "JED": "https://flydoha.qa/img_city/JED-new.jpg",
     "COK": "https://flydoha.qa/img_city/COK-new.jpg",
     "CMB": "https://flydoha.qa/img_city/CMB-new.jpg",
-    "MCT": "https://images.unsplash.com/photo-1587308301270-c21e1834ca4a?w=400",
+    "MCT": "https://flydoha.qa/img_city/MCT-new.jpg",
     "MOW": "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=400",
     "TAS": "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=400",
     "EBB": "https://images.unsplash.com/photo-1597639463221-2e1f2b8af517?w=400",

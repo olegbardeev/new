@@ -236,7 +236,7 @@ export default function DealsScreen() {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.headerSubtitle}>Exclusive offers from trusted partners</Text>
+          <Text style={styles.headerSubtitle}>{t('exclusiveOffers')}</Text>
         </View>
       </ImageBackground>
 
