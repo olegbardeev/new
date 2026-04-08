@@ -571,7 +571,7 @@ const styles = StyleSheet.create({
   headerSubtitle: {
     fontSize: 14,
     color: 'rgba(255,255,255,0.9)',
-    marginTop: 8,
+    marginTop: 20,
   },
   searchForm: {
     backgroundColor: 'rgba(255, 255, 255, 0.75)',

@@ -281,11 +281,13 @@ export default function MoreScreen() {
 
         {/* About Section */}
         <View style={styles.aboutSection}>
-          <Image
-            source={require('../../assets/images/flydoha-logo-clean.png')}
-            style={styles.aboutLogo}
-            resizeMode="contain"
-          />
+          <View style={styles.aboutLogoContainer}>
+            <Image
+              source={require('../../assets/images/flydoha-logo-white.png')}
+              style={styles.aboutLogo}
+              resizeMode="contain"
+            />
+          </View>
           <Text style={[styles.aboutText, isRTL && styles.textRight]}>
             {t('aboutFlyDoha')}
           </Text>
@@ -307,7 +309,7 @@ export default function MoreScreen() {
 
         {/* Footer */}
         <View style={styles.footer}>
-          <Text style={styles.footerText}>© 2025 FlyDoha</Text>
+          <Text style={styles.footerText}>© 2020 FlyDoha</Text>
           <Text style={styles.footerSubtext}>{t('flightsHotelsWorldwide')}</Text>
         </View>
 
@@ -387,7 +389,7 @@ var styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: '#0D47A1',
   },
   sectionSubtitle: {
     fontSize: 14,
@@ -616,7 +618,7 @@ var styles = StyleSheet.create({
   aboutSection: {
     backgroundColor: '#fff',
     margin: 16,
-    borderRadius: 16,
+    borderRadius: 20,
     padding: 20,
     alignItems: 'center',
     shadowColor: '#000',
@@ -625,10 +627,15 @@ var styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3,
   },
+  aboutLogoContainer: {
+    backgroundColor: '#1976D2',
+    borderRadius: 16,
+    padding: 12,
+    marginBottom: 12,
+  },
   aboutLogo: {
     width: 120,
     height: 50,
-    marginBottom: 12,
   },
   aboutText: {
     fontSize: 14,

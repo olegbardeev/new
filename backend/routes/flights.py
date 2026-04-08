@@ -108,6 +108,9 @@ CITY_NAMES = {
     "AUH": {"city": "Abu Dhabi", "country": "UAE"},
     "ATQ": {"city": "Amritsar", "country": "India"},
     "MEL": {"city": "Melbourne", "country": "Australia"},
+    "LHE": {"city": "Lahore", "country": "Pakistan"},
+    "BEY": {"city": "Beirut", "country": "Lebanon"},
+    "AMM": {"city": "Amman", "country": "Jordan"},
 }
 
 # Destination images from flydoha.qa
