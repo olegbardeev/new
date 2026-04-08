@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   searchForm: {
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(255, 255, 255, 0.75)',
     marginHorizontal: 16,
     marginTop: -24,
     borderRadius: 16,
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
   dealsSectionTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: '#0D47A1',
   },
   dealsSectionSubtitle: {
     fontSize: 14,

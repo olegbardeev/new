@@ -292,7 +292,7 @@ var styles = StyleSheet.create({
     textAlign: 'right',
   },
   searchCard: {
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(255, 255, 255, 0.75)',
     margin: 16,
     marginTop: -20,
     borderRadius: 16,
@@ -306,7 +306,7 @@ var styles = StyleSheet.create({
   searchTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: '#0D47A1',
     marginBottom: 12,
   },
   searchFields: {
@@ -369,7 +369,7 @@ var styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: '#0D47A1',
   },
   seeAll: {
     fontSize: 14,

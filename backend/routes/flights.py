@@ -162,14 +162,19 @@ DESTINATION_IMAGES = {
     "LHE": "https://flydoha.qa/img_city/LHE-new.jpg",
     "LKO": "https://images.unsplash.com/photo-1548013146-72479768bada?w=400",
     "SHJ": "https://flydoha.qa/img_city/SHJ-new.jpg",
-    "AER": "https://images.unsplash.com/photo-1555401337-23ac38e93072?w=400",
+    "AER": "https://flydoha.qa/img_city/AER-new.jpg",
     "WAW": "https://images.unsplash.com/photo-1519197924294-4ba991a11128?w=400",
     "TUN": "https://images.unsplash.com/photo-1572953109213-3be62398eb95?w=400",
-    "MSQ": "https://images.unsplash.com/photo-1568286574422-ecc07fcee22f?w=400",
+    "MSQ": "https://flydoha.qa/img_city/MSQ-new.jpg",
     "BSZ": "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=400",
     "AUH": "https://flydoha.qa/img_city/AUH-new.jpg",
     "ATQ": "https://flydoha.qa/img_city/ATQ-new.jpg",
     "MEL": "https://flydoha.qa/img_city/MEL-new.jpg",
+    "EBB": "https://flydoha.qa/img_city/EBB-new.jpg",
+    "GYD": "https://flydoha.qa/img_city/BAK-new.jpg",
+    "ALA": "https://flydoha.qa/img_city/ALA-new.jpg",
+    "NQZ": "https://flydoha.qa/img_city/NQZ-new.jpg",
+    "TSE": "https://flydoha.qa/img_city/TSE-new.jpg",
 }
 
 DEFAULT_IMAGE = "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400"

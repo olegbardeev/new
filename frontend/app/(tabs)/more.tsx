@@ -381,6 +381,8 @@ var styles = StyleSheet.create({
   },
   section: {
     padding: 16,
+    paddingTop: 0,
+    marginTop: -12,
   },
   sectionTitle: {
     fontSize: 20,
@@ -461,11 +463,11 @@ var styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: '#E3F2FD',
+    backgroundColor: 'rgba(227, 242, 253, 0.65)',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#BBDEFB',
+    borderColor: 'rgba(187, 222, 251, 0.5)',
   },
   xIcon: {
     fontSize: 22,
@@ -700,10 +702,10 @@ var styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 12,
     marginBottom: 8,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: 'rgba(245, 247, 250, 0.65)',
   },
   languageOptionSelected: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: 'rgba(227, 242, 253, 0.65)',
   },
   languageFlag: {
     fontSize: 28,
