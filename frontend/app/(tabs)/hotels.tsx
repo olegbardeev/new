@@ -119,64 +119,65 @@ export default function HotelsScreen() {
             </View>
             <Text style={styles.headerSubtitle}>{t('bestHotelRates')}</Text>
 
-            {/* Search Form - Glass */}
-            <View style={styles.searchForm}>
-          {/* Destination */}
-          <View style={styles.inputContainer}>
-            <Ionicons name="location-outline" size={20} color="#1976D2" />
-            <TextInput
-              style={styles.input}
-              placeholder={t('whereGoing')}
-              value={destination}
-              onChangeText={setDestination}
-            />
-          </View>
-
-          {/* Dates */}
-          <View style={styles.datesRow}>
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={function() { setShowCheckInPicker(true); }}
-            >
-              <Ionicons name="calendar-outline" size={20} color="#1976D2" />
-              <View style={styles.dateContent}>
-                <Text style={styles.dateLabel}>{t('checkIn')}</Text>
-                <Text style={styles.dateValue}>{format(checkInDate, 'MMM dd')}</Text>
+            {/* Search Area - Separate Glass Boxes */}
+            <View style={styles.searchArea}>
+              {/* Destination */}
+              <View style={styles.glassInput}>
+                <Ionicons name="location-outline" size={20} color="#1976D2" />
+                <TextInput
+                  style={styles.glassInputText}
+                  placeholder={t('whereGoing')}
+                  placeholderTextColor="rgba(0,0,0,0.45)"
+                  value={destination}
+                  onChangeText={setDestination}
+                />
               </View>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={function() { setShowCheckOutPicker(true); }}
-            >
-              <Ionicons name="calendar-outline" size={20} color="#1976D2" />
-              <View style={styles.dateContent}>
-                <Text style={styles.dateLabel}>{t('checkOut')}</Text>
-                <Text style={styles.dateValue}>{format(checkOutDate, 'MMM dd')}</Text>
+
+              {/* Dates */}
+              <View style={styles.glassDateRow}>
+                <TouchableOpacity
+                  style={styles.glassDateBtn}
+                  onPress={function() { setShowCheckInPicker(true); }}
+                >
+                  <Ionicons name="calendar-outline" size={18} color="#1976D2" />
+                  <View style={styles.dateContent}>
+                    <Text style={styles.dateLabel}>{t('checkIn')}</Text>
+                    <Text style={styles.dateValue}>{format(checkInDate, 'MMM dd')}</Text>
+                  </View>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.glassDateBtn}
+                  onPress={function() { setShowCheckOutPicker(true); }}
+                >
+                  <Ionicons name="calendar-outline" size={18} color="#1976D2" />
+                  <View style={styles.dateContent}>
+                    <Text style={styles.dateLabel}>{t('checkOut')}</Text>
+                    <Text style={styles.dateValue}>{format(checkOutDate, 'MMM dd')}</Text>
+                  </View>
+                </TouchableOpacity>
               </View>
-            </TouchableOpacity>
-          </View>
 
-          {/* Guests */}
-          <TouchableOpacity
-            style={styles.guestsButton}
-            onPress={function() { setShowGuestsModal(true); }}
-          >
-            <Ionicons name="people-outline" size={20} color="#1976D2" />
-            <Text style={styles.guestsText}>
-              {guests} {guests > 1 ? t('guests') : t('guest')}, {rooms} {rooms > 1 ? t('rooms') : t('room')}
-            </Text>
-            <Ionicons name="chevron-down" size={20} color="#666" />
-          </TouchableOpacity>
+              {/* Guests */}
+              <TouchableOpacity
+                style={styles.glassInput}
+                onPress={function() { setShowGuestsModal(true); }}
+              >
+                <Ionicons name="people-outline" size={20} color="#1976D2" />
+                <Text style={styles.glassPassText}>
+                  {guests} {guests > 1 ? t('guests') : t('guest')}, {rooms} {rooms > 1 ? t('rooms') : t('room')}
+                </Text>
+                <Ionicons name="chevron-down" size={18} color="#666" />
+              </TouchableOpacity>
 
-          {/* Search Button */}
-          <TouchableOpacity
-            style={[styles.searchButton, !destination && styles.searchButtonDisabled]}
-            onPress={handleSearch}
-            disabled={!destination}
-          >
-            <Ionicons name="search" size={20} color="#fff" />
-            <Text style={styles.searchButtonText}>{t('searchHotels')}</Text>
-          </TouchableOpacity>
+              {/* Search */}
+              <TouchableOpacity
+                style={[styles.searchButton, !destination && styles.searchButtonDisabled]}
+                onPress={handleSearch}
+                disabled={!destination}
+              >
+                <Ionicons name="search" size={20} color="#fff" />
+                <Text style={styles.searchButtonText}>{t('searchHotels')}</Text>
+              </TouchableOpacity>
             </View>
           </View>
         </ImageBackground>
@@ -430,6 +431,50 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: 'rgba(255,255,255,0.9)',
     marginTop: 20,
+  },
+  searchArea: {
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: 16,
+  },
+  glassInput: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    height: 52,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
+  },
+  glassInputText: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 16,
+    color: '#1a1a1a',
+  },
+  glassDateRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 8,
+  },
+  glassDateBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    height: 52,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
+  },
+  glassPassText: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 15,
+    color: '#1a1a1a',
   },
   searchForm: {
     backgroundColor: 'rgba(255, 255, 255, 0.78)',

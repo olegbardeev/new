@@ -154,110 +154,115 @@ export default function FlightsScreen() {
             </View>
             <Text style={styles.headerSubtitle}>{t('compare800Airlines')}</Text>
 
-            {/* Search Form - Glass */}
-            <View style={styles.searchForm}>
-          {/* Trip Type Toggle */}
-          <View style={styles.tripTypeContainer}>
-            <TouchableOpacity
-              style={[styles.tripTypeButton, tripType === 'roundtrip' && styles.tripTypeActive]}
-              onPress={function() { setTripType('roundtrip'); }}
-            >
-              <Text style={[styles.tripTypeText, tripType === 'roundtrip' && styles.tripTypeTextActive]}>
-                {t('roundTrip')}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.tripTypeButton, tripType === 'oneway' && styles.tripTypeActive]}
-              onPress={function() { setTripType('oneway'); }}
-            >
-              <Text style={[styles.tripTypeText, tripType === 'oneway' && styles.tripTypeTextActive]}>
-                {t('oneWay')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Origin & Destination */}
-          <View style={styles.locationRow}>
-            <View style={styles.inputContainer}>
-              <Ionicons name="airplane-outline" size={20} color="#1976D2" />
-              <TextInput
-                style={styles.input}
-                placeholder={t('fromIATA')}
-                value={origin}
-                onChangeText={setOrigin}
-                autoCapitalize="characters"
-                maxLength={3}
-              />
-            </View>
-            <TouchableOpacity style={styles.swapButton} onPress={swapLocations}>
-              <Ionicons name="swap-vertical" size={24} color="#1976D2" />
-            </TouchableOpacity>
-            <View style={styles.inputContainer}>
-              <Ionicons name="location-outline" size={20} color="#1976D2" />
-              <TextInput
-                style={styles.input}
-                placeholder={t('toIATA')}
-                value={destination}
-                onChangeText={setDestination}
-                autoCapitalize="characters"
-                maxLength={3}
-              />
-            </View>
-          </View>
-
-          {/* Dates */}
-          <View style={styles.datesRow}>
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={function() { setShowDepartPicker(true); }}
-            >
-              <Ionicons name="calendar-outline" size={20} color="#1976D2" />
-              <View style={styles.dateContent}>
-                <Text style={styles.dateLabel}>{t('depart')}</Text>
-                <Text style={styles.dateValue}>{format(departDate, 'MMM dd, yyyy')}</Text>
+            {/* Search Area - Separate Glass Boxes */}
+            <View style={styles.searchArea}>
+              {/* Trip Type */}
+              <View style={styles.glassInput}>
+                <TouchableOpacity
+                  style={[styles.tripTypeBtn, tripType === 'roundtrip' && styles.tripTypeBtnActive]}
+                  onPress={function() { setTripType('roundtrip'); }}
+                >
+                  <Text style={[styles.tripTypeBtnText, tripType === 'roundtrip' && styles.tripTypeBtnTextActive]}>
+                    {t('roundTrip')}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.tripTypeBtn, tripType === 'oneway' && styles.tripTypeBtnActive]}
+                  onPress={function() { setTripType('oneway'); }}
+                >
+                  <Text style={[styles.tripTypeBtnText, tripType === 'oneway' && styles.tripTypeBtnTextActive]}>
+                    {t('oneWay')}
+                  </Text>
+                </TouchableOpacity>
               </View>
-            </TouchableOpacity>
-            {tripType === 'roundtrip' && (
+
+              {/* From */}
+              <View style={styles.glassInput}>
+                <Ionicons name="airplane-outline" size={20} color="#1976D2" />
+                <TextInput
+                  style={styles.glassInputText}
+                  placeholder={t('fromIATA')}
+                  placeholderTextColor="rgba(0,0,0,0.45)"
+                  value={origin}
+                  onChangeText={setOrigin}
+                  autoCapitalize="characters"
+                  maxLength={3}
+                />
+              </View>
+
+              <View style={styles.swapRow}>
+                <TouchableOpacity style={styles.swapBtn} onPress={swapLocations}>
+                  <Ionicons name="swap-vertical" size={20} color="#1976D2" />
+                </TouchableOpacity>
+              </View>
+
+              {/* To */}
+              <View style={styles.glassInput}>
+                <Ionicons name="location-outline" size={20} color="#1976D2" />
+                <TextInput
+                  style={styles.glassInputText}
+                  placeholder={t('toIATA')}
+                  placeholderTextColor="rgba(0,0,0,0.45)"
+                  value={destination}
+                  onChangeText={setDestination}
+                  autoCapitalize="characters"
+                  maxLength={3}
+                />
+              </View>
+
+              {/* Dates */}
+              <View style={styles.glassDateRow}>
+                <TouchableOpacity
+                  style={styles.glassDateBtn}
+                  onPress={function() { setShowDepartPicker(true); }}
+                >
+                  <Ionicons name="calendar-outline" size={18} color="#1976D2" />
+                  <View style={styles.dateContent}>
+                    <Text style={styles.dateLabel}>{t('depart')}</Text>
+                    <Text style={styles.dateValue}>{format(departDate, 'MMM dd')}</Text>
+                  </View>
+                </TouchableOpacity>
+                {tripType === 'roundtrip' && (
+                  <TouchableOpacity
+                    style={styles.glassDateBtn}
+                    onPress={function() { setShowReturnPicker(true); }}
+                  >
+                    <Ionicons name="calendar-outline" size={18} color="#1976D2" />
+                    <View style={styles.dateContent}>
+                      <Text style={styles.dateLabel}>{t('return')}</Text>
+                      <Text style={styles.dateValue}>{format(returnDate, 'MMM dd')}</Text>
+                    </View>
+                  </TouchableOpacity>
+                )}
+              </View>
+
+              {/* Passengers */}
               <TouchableOpacity
-                style={styles.dateButton}
-                onPress={function() { setShowReturnPicker(true); }}
+                style={styles.glassInput}
+                onPress={function() { setShowPassengerModal(true); }}
               >
-                <Ionicons name="calendar-outline" size={20} color="#1976D2" />
-                <View style={styles.dateContent}>
-                  <Text style={styles.dateLabel}>{t('return')}</Text>
-                  <Text style={styles.dateValue}>{format(returnDate, 'MMM dd, yyyy')}</Text>
-                </View>
+                <Ionicons name="people-outline" size={20} color="#1976D2" />
+                <Text style={styles.glassPassText}>
+                  {totalPassengers} {totalPassengers > 1 ? t('passengers') : t('passenger')}
+                </Text>
+                <Ionicons name="chevron-down" size={18} color="#666" />
               </TouchableOpacity>
-            )}
-          </View>
 
-          {/* Passengers */}
-          <TouchableOpacity
-            style={styles.passengersButton}
-            onPress={function() { setShowPassengerModal(true); }}
-          >
-            <Ionicons name="people-outline" size={20} color="#1976D2" />
-            <Text style={styles.passengersText}>
-              {totalPassengers} {totalPassengers > 1 ? t('passengers') : t('passenger')}
-            </Text>
-            <Ionicons name="chevron-down" size={20} color="#666" />
-          </TouchableOpacity>
-
-          {/* Search Button */}
-          <TouchableOpacity
-            style={[styles.searchButton, (!origin || !destination) && styles.searchButtonDisabled]}
-            onPress={handleSearch}
-            disabled={!origin || !destination}
-          >
-            {loading ? (
-              <ActivityIndicator color="#fff" />
-            ) : (
-              <View style={styles.searchButtonContent}>
-                <Ionicons name="search" size={20} color="#fff" />
-                <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
-              </View>
-            )}
-          </TouchableOpacity>
+              {/* Search */}
+              <TouchableOpacity
+                style={[styles.searchButton, (!origin || !destination) && styles.searchButtonDisabled]}
+                onPress={handleSearch}
+                disabled={!origin || !destination}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <View style={styles.searchButtonContent}>
+                    <Ionicons name="search" size={20} color="#fff" />
+                    <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
+                  </View>
+                )}
+              </TouchableOpacity>
             </View>
           </View>
         </ImageBackground>
@@ -572,6 +577,79 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: 'rgba(255,255,255,0.9)',
     marginTop: 20,
+  },
+  searchArea: {
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: 16,
+  },
+  glassInput: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    height: 52,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
+  },
+  glassInputText: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 16,
+    color: '#1a1a1a',
+  },
+  swapRow: {
+    alignItems: 'center',
+    marginVertical: 2,
+  },
+  swapBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  glassDateRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 8,
+  },
+  glassDateBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    height: 52,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
+  },
+  glassPassText: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 15,
+    color: '#1a1a1a',
+  },
+  tripTypeBtn: {
+    flex: 1,
+    paddingVertical: 8,
+    alignItems: 'center',
+    borderRadius: 10,
+  },
+  tripTypeBtnActive: {
+    backgroundColor: '#1976D2',
+  },
+  tripTypeBtnText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#666',
+  },
+  tripTypeBtnTextActive: {
+    color: '#fff',
   },
   searchForm: {
     backgroundColor: 'rgba(255, 255, 255, 0.78)',
