@@ -254,14 +254,15 @@ var styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    minHeight: 520,
+    minHeight: 620,
     justifyContent: 'flex-end',
   },
   heroOverlay: {
     flex: 1,
     backgroundColor: 'transparent',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    paddingTop: 10,
     paddingBottom: 10,
   },
   heroContent: {
@@ -275,8 +276,8 @@ var styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   heroLogo: {
-    width: 170,
-    height: 170,
+    width: 220,
+    height: 220,
   },
   heroTagline: {
     fontSize: 18,
