@@ -375,8 +375,8 @@ var styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 120,
-    height: 120,
+    width: 210,
+    height: 210,
   },
   textRight: {
     textAlign: 'right',

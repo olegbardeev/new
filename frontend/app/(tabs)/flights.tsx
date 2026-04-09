@@ -556,11 +556,11 @@ const styles = StyleSheet.create({
   },
   headerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.2)',
+    backgroundColor: 'transparent',
     padding: 16,
     paddingBottom: 16,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
@@ -570,8 +570,8 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 120,
-    height: 120,
+    width: 210,
+    height: 210,
   },
   headerSubtitle: {
     fontSize: 15,
