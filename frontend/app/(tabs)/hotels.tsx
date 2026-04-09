@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
     height: 250,
   },
   headerSubtitle: {
-    fontSize: 22,
+    fontSize: 18,
     color: '#fff',
     fontWeight: '700',
     marginTop: 8,

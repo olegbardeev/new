@@ -284,7 +284,7 @@ var styles = StyleSheet.create({
     height: 220,
   },
   heroTagline: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '700',
     color: '#fff',
     marginTop: 8,
