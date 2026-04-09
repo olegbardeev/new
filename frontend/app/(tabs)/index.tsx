@@ -90,16 +90,16 @@ export default function HomeScreen() {
                   resizeMode="contain"
                 />
               </View>
+            </View>
+
+            {/* Subtitles + Search grouped together */}
+            <View style={styles.searchArea}>
               <Text style={styles.heroTagline}>
                 {t('flightsHotelsWorldwide')}
               </Text>
               <Text style={styles.heroSubtitle}>
                 {t('compareFlightsHotels')}
               </Text>
-            </View>
-
-            {/* Separated Search Boxes */}
-            <View style={styles.searchArea}>
               <Text style={[styles.searchTitle, isRTL && styles.textRight]}>{t('quickSearch')}</Text>
               <View style={styles.glassInput}>
                 <Ionicons name="airplane-outline" size={20} color="#1976D2" />
@@ -274,6 +274,11 @@ var styles = StyleSheet.create({
     padding: 2,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
+    width: 130,
+    height: 130,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'visible',
   },
   heroLogo: {
     width: 220,

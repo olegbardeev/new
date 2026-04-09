@@ -423,6 +423,11 @@ const styles = StyleSheet.create({
     padding: 2,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
+    width: 140,
+    height: 140,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'visible',
   },
   headerLogo: {
     width: 250,
