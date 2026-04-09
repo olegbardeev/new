@@ -369,14 +369,14 @@ var styles = StyleSheet.create({
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: 20,
-    padding: 6,
+    borderRadius: 14,
+    padding: 2,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 210,
-    height: 210,
+    width: 120,
+    height: 120,
   },
   textRight: {
     textAlign: 'right',
@@ -629,13 +629,13 @@ var styles = StyleSheet.create({
   },
   aboutLogoContainer: {
     backgroundColor: '#1976D2',
-    borderRadius: 16,
-    padding: 12,
+    borderRadius: 10,
+    padding: 6,
     marginBottom: 12,
   },
   aboutLogo: {
-    width: 120,
-    height: 50,
+    width: 80,
+    height: 34,
   },
   aboutText: {
     fontSize: 14,

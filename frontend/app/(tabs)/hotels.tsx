@@ -118,8 +118,10 @@ export default function HotelsScreen() {
               />
             </View>
             <Text style={styles.headerSubtitle}>{t('bestHotelRates')}</Text>
+          </View>
+        </ImageBackground>
 
-            {/* Search Area - Separate Glass Boxes */}
+            {/* Search Area - on grey background */}
             <View style={styles.searchArea}>
               {/* Destination */}
               <View style={styles.glassInput}>
@@ -179,8 +181,6 @@ export default function HotelsScreen() {
                 <Text style={styles.searchButtonText}>{t('searchHotels')}</Text>
               </TouchableOpacity>
             </View>
-          </View>
-        </ImageBackground>
 
         {/* Hotel Deals */}
         <View style={styles.dealsSection}>
@@ -411,42 +411,47 @@ const styles = StyleSheet.create({
   headerOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 50, 120, 0.2)',
-    padding: 20,
-    paddingBottom: 40,
+    padding: 16,
+    paddingBottom: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: 20,
-    padding: 6,
+    borderRadius: 14,
+    padding: 2,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 210,
-    height: 210,
+    width: 120,
+    height: 120,
   },
   headerSubtitle: {
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.9)',
-    marginTop: 20,
+    fontSize: 15,
+    color: '#fff',
+    fontWeight: '600',
+    marginTop: 8,
+    textShadowColor: 'rgba(0,0,0,0.3)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   searchArea: {
     width: '100%',
     paddingHorizontal: 20,
-    marginTop: 16,
+    paddingTop: 16,
+    paddingBottom: 8,
   },
   glassInput: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    backgroundColor: '#fff',
     borderRadius: 14,
     paddingHorizontal: 14,
     height: 52,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
+    borderColor: '#e0e0e0',
   },
   glassInputText: {
     flex: 1,
@@ -463,12 +468,12 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    backgroundColor: '#fff',
     borderRadius: 14,
     paddingHorizontal: 12,
     height: 52,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
+    borderColor: '#e0e0e0',
   },
   glassPassText: {
     flex: 1,

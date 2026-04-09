@@ -254,7 +254,7 @@ var styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    minHeight: 520,
+    minHeight: 420,
     justifyContent: 'center',
   },
   heroOverlay: {
@@ -262,35 +262,42 @@ var styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 50, 120, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 30,
+    paddingVertical: 16,
   },
   heroContent: {
     alignItems: 'center',
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: 18,
-    padding: 4,
+    borderRadius: 14,
+    padding: 2,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   heroLogo: {
-    width: 170,
-    height: 170,
+    width: 120,
+    height: 120,
   },
   heroTagline: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: '700',
     color: '#fff',
-    marginTop: 12,
+    marginTop: 8,
     textAlign: 'center',
+    textShadowColor: 'rgba(0,0,0,0.3)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   heroSubtitle: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#fff',
+    fontWeight: '600',
     marginTop: 4,
     textAlign: 'center',
     paddingHorizontal: 20,
+    textShadowColor: 'rgba(0,0,0,0.3)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   textRight: {
     textAlign: 'right',
@@ -303,7 +310,7 @@ var styles = StyleSheet.create({
   searchTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#fff',
+    color: '#1976D2',
     marginBottom: 10,
   },
   glassInput: {
@@ -343,6 +350,11 @@ var styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 4,
+  },
+  searchButtonWrap: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 4,
   },
   searchButtonText: {
     color: '#fff',

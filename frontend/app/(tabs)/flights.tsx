@@ -153,11 +153,13 @@ export default function FlightsScreen() {
               />
             </View>
             <Text style={styles.headerSubtitle}>{t('compare800Airlines')}</Text>
+          </View>
+        </ImageBackground>
 
-            {/* Search Area - Separate Glass Boxes */}
+            {/* Search Area - Separate Glass Boxes - on grey area */}
             <View style={styles.searchArea}>
               {/* Trip Type */}
-              <View style={styles.glassInput}>
+              <View style={styles.tripTypeRow}>
                 <TouchableOpacity
                   style={[styles.tripTypeBtn, tripType === 'roundtrip' && styles.tripTypeBtnActive]}
                   onPress={function() { setTripType('roundtrip'); }}
@@ -264,8 +266,6 @@ export default function FlightsScreen() {
                 )}
               </TouchableOpacity>
             </View>
-          </View>
-        </ImageBackground>
 
         {/* Search Results */}
         {hasSearched && (
@@ -557,31 +557,43 @@ const styles = StyleSheet.create({
   headerOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 50, 120, 0.2)',
-    padding: 20,
-    paddingBottom: 40,
+    padding: 16,
+    paddingBottom: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: 20,
-    padding: 6,
+    borderRadius: 14,
+    padding: 2,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   headerLogo: {
-    width: 210,
-    height: 210,
+    width: 120,
+    height: 120,
   },
   headerSubtitle: {
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.9)',
-    marginTop: 20,
+    fontSize: 15,
+    color: '#fff',
+    fontWeight: '600',
+    marginTop: 8,
+    textShadowColor: 'rgba(0,0,0,0.3)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 3,
   },
   searchArea: {
     width: '100%',
     paddingHorizontal: 20,
-    marginTop: 16,
+    paddingTop: 16,
+    paddingBottom: 8,
+  },
+  tripTypeRow: {
+    flexDirection: 'row',
+    backgroundColor: '#eee',
+    borderRadius: 14,
+    padding: 4,
+    marginBottom: 8,
   },
   glassInput: {
     flexDirection: 'row',
@@ -639,17 +651,20 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     alignItems: 'center',
     borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
   },
   tripTypeBtnActive: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#e8e8e8',
+    borderColor: '#1976D2',
   },
   tripTypeBtnText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#666',
+    color: '#999',
   },
   tripTypeBtnTextActive: {
-    color: '#fff',
+    color: '#1976D2',
   },
   searchForm: {
     backgroundColor: 'rgba(255, 255, 255, 0.78)',
