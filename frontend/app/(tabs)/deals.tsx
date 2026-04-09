@@ -300,9 +300,13 @@ const styles = StyleSheet.create({
     height: 210,
   },
   headerSubtitle: {
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.9)',
-    marginTop: 20,
+    fontSize: 22,
+    color: '#fff',
+    fontWeight: '700',
+    marginTop: 8,
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
   tabContainer: {
     flexDirection: 'row',

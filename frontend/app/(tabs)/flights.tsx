@@ -580,9 +580,9 @@ const styles = StyleSheet.create({
     height: 250,
   },
   headerSubtitle: {
-    fontSize: 17,
+    fontSize: 22,
     color: '#fff',
-    fontWeight: '600',
+    fontWeight: '700',
     marginTop: 8,
     textShadowColor: 'rgba(0,0,0,0.4)',
     textShadowOffset: { width: 0, height: 1 },
@@ -617,7 +617,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     fontSize: 16,
     fontWeight: '600',
-    color: '#1a1a1a',
+    color: 'rgba(0,0,0,0.5)',
   },
   swapRow: {
     alignItems: 'center',

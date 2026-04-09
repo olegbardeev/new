@@ -334,7 +334,7 @@ var styles = StyleSheet.create({
     marginLeft: 10,
     fontSize: 16,
     fontWeight: '600',
-    color: '#1a1a1a',
+    color: 'rgba(0,0,0,0.5)',
   },
   swapRow: {
     alignItems: 'center',

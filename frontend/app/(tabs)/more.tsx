@@ -286,6 +286,7 @@ export default function MoreScreen() {
               source={require('../../assets/images/flydoha-logo-white.png')}
               style={styles.aboutLogo}
               resizeMode="contain"
+              tintColor="#1976D2"
             />
           </View>
           <Text style={[styles.aboutText, isRTL && styles.textRight]}>
@@ -633,14 +634,12 @@ var styles = StyleSheet.create({
     elevation: 3,
   },
   aboutLogoContainer: {
-    backgroundColor: '#1976D2',
-    borderRadius: 10,
-    padding: 6,
+    backgroundColor: 'transparent',
     marginBottom: 12,
   },
   aboutLogo: {
-    width: 80,
-    height: 34,
+    width: 160,
+    height: 68,
   },
   aboutText: {
     fontSize: 14,
