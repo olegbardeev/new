@@ -434,10 +434,13 @@ const styles = StyleSheet.create({
     height: 250,
   },
   headerSubtitle: {
-    fontSize: 15,
-    color: '#1976D2',
+    fontSize: 17,
+    color: '#fff',
     fontWeight: '600',
     marginTop: 8,
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
   searchArea: {
     width: '100%',
@@ -460,6 +463,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     fontSize: 16,
+    fontWeight: '600',
     color: '#1a1a1a',
   },
   glassDateRow: {

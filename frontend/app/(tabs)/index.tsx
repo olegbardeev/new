@@ -284,19 +284,25 @@ var styles = StyleSheet.create({
     height: 220,
   },
   heroTagline: {
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: '700',
-    color: '#1976D2',
+    color: '#fff',
     marginTop: 8,
     textAlign: 'center',
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
   heroSubtitle: {
-    fontSize: 15,
-    color: '#1976D2',
+    fontSize: 17,
+    color: '#fff',
     fontWeight: '600',
     marginTop: 4,
     textAlign: 'center',
     paddingHorizontal: 20,
+    textShadowColor: 'rgba(0,0,0,0.4)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
   textRight: {
     textAlign: 'right',
@@ -304,7 +310,7 @@ var styles = StyleSheet.create({
   searchArea: {
     width: '100%',
     paddingHorizontal: 20,
-    marginTop: 40,
+    marginTop: 90,
   },
   searchTitle: {
     fontSize: 18,
@@ -327,6 +333,7 @@ var styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     fontSize: 16,
+    fontWeight: '600',
     color: '#1a1a1a',
   },
   swapRow: {
