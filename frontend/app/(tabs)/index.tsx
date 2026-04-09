@@ -130,13 +130,17 @@ export default function HomeScreen() {
                   maxLength={3}
                 />
               </View>
-              <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
-                <Ionicons name="search" size={20} color="#fff" />
-                <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
-              </TouchableOpacity>
             </View>
           </View>
         </ImageBackground>
+
+        {/* Search Button - on gray area */}
+        <View style={styles.searchButtonWrap}>
+          <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+            <Ionicons name="search" size={20} color="#fff" />
+            <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
+          </TouchableOpacity>
+        </View>
 
         {/* Flight Deals Section */}
         <View style={styles.section}>
@@ -250,7 +254,7 @@ var styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    minHeight: 580,
+    minHeight: 520,
     justifyContent: 'center',
   },
   heroOverlay: {
@@ -265,25 +269,25 @@ var styles = StyleSheet.create({
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
-    borderRadius: 20,
-    padding: 6,
+    borderRadius: 18,
+    padding: 4,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   heroLogo: {
-    width: 210,
-    height: 210,
+    width: 170,
+    height: 170,
   },
   heroTagline: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 20,
+    fontWeight: '700',
     color: '#fff',
     marginTop: 12,
     textAlign: 'center',
   },
   heroSubtitle: {
-    fontSize: 13,
-    color: 'rgba(255,255,255,0.85)',
+    fontSize: 16,
+    color: '#fff',
     marginTop: 4,
     textAlign: 'center',
     paddingHorizontal: 20,
