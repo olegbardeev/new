@@ -581,12 +581,9 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: 15,
-    color: '#fff',
+    color: '#1976D2',
     fontWeight: '600',
     marginTop: 8,
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   searchArea: {
     width: '100%',

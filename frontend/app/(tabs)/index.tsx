@@ -286,23 +286,17 @@ var styles = StyleSheet.create({
   heroTagline: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#fff',
+    color: '#1976D2',
     marginTop: 8,
     textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   heroSubtitle: {
     fontSize: 15,
-    color: '#fff',
+    color: '#1976D2',
     fontWeight: '600',
     marginTop: 4,
     textAlign: 'center',
     paddingHorizontal: 20,
-    textShadowColor: 'rgba(0,0,0,0.3)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
   },
   textRight: {
     textAlign: 'right',
@@ -315,7 +309,7 @@ var styles = StyleSheet.create({
   searchTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#1976D2',
+    color: '#888',
     marginBottom: 10,
   },
   glassInput: {
