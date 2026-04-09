@@ -310,7 +310,7 @@ var styles = StyleSheet.create({
   searchArea: {
     width: '100%',
     paddingHorizontal: 20,
-    marginTop: 16,
+    marginTop: 40,
   },
   searchTitle: {
     fontSize: 18,
