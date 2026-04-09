@@ -73,7 +73,7 @@ var en = {
   hotels: 'Hotels',
   findHotels: 'Find Hotels',
   bestRatesAgoda: 'Best rates from Agoda & more',
-  bestHotelRates: 'Best hotel rates from Agoda & more',
+  bestHotelRates: 'Best hotel rates from Agoda&More',
   whereGoing: 'Where are you going?',
   checkIn: 'Check-in',
   checkOut: 'Check-out',
