@@ -262,11 +262,36 @@ export default function DealsScreen() {
               resizeMode="contain"
             />
           </View>
+          <View style={styles.subtitleDivider} />
           <Text style={[styles.headerSubtitle, zhSpacing]}>{t('exclusiveOffers')}</Text>
-        </View>
-      </View>
 
-      {renderTabs()}
+          {/* Tabs - glass buttons on background */}
+          <View style={styles.tabArea}>
+            {tabs.map(function(tab) {
+              return (
+                <TouchableOpacity
+                  key={tab.key}
+                  style={[styles.tab, activeTab === tab.key && styles.activeTab]}
+                  onPress={function() { setActiveTab(tab.key); }}
+                >
+                  <Ionicons
+                    name={tab.icon}
+                    size={18}
+                    color={activeTab === tab.key ? '#1976D2' : 'rgba(255,255,255,0.8)'}
+                  />
+                  <Text style={[styles.tabText, activeTab === tab.key && styles.activeTabText]}>
+                    {tab.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+        <LinearGradient
+          colors={['transparent', 'rgba(255,255,255,0.7)', '#fff']}
+          style={styles.heroFade}
+        />
+      </View>
 
         {loading ? (
           <DealsRowSkeleton count={3} />
@@ -335,19 +360,35 @@ const styles = StyleSheet.create({
     height: 210,
   },
   headerSubtitle: {
-    fontSize: 22,
-    color: '#fff',
-    fontWeight: '700',
-    marginTop: 8,
-    textShadowColor: 'rgba(0,0,0,0.4)',
+    fontSize: 16,
+    color: 'rgba(255,255,255,0.9)',
+    fontWeight: '400',
+    fontStyle: 'italic',
+    marginTop: 4,
+    textAlign: 'center',
+    letterSpacing: 0.5,
+    textShadowColor: 'rgba(0,0,0,0.3)',
     textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 4,
+    textShadowRadius: 3,
+  },
+  subtitleDivider: {
+    width: 40,
+    height: 2,
+    backgroundColor: 'rgba(255,255,255,0.5)',
+    marginVertical: 6,
+    borderRadius: 1,
+  },
+  tabArea: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 30,
+    paddingHorizontal: 10,
   },
   tabContainer: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255, 255, 255, 0.75)',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    gap: 10,
+    marginTop: 30,
+    paddingHorizontal: 10,
   },
   tab: {
     flex: 1,
@@ -355,19 +396,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 25,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   activeTab: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
+    borderColor: '#1976D2',
   },
   tabText: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#666',
+    fontWeight: '700',
+    color: 'rgba(255,255,255,0.85)',
     marginLeft: 6,
   },
   activeTabText: {
     color: '#1976D2',
+  },
+  heroFade: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 50,
   },
   loader: {
     marginTop: 60,
