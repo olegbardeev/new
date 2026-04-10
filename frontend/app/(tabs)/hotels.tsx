@@ -257,6 +257,7 @@ export default function HotelsScreen() {
         {/* Popular Destinations for Hotels */}
         <View style={styles.popularSection}>
           <Text style={styles.popularTitle}>Popular Destinations</Text>
+          <View style={styles.sectionAccent} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {popularDestinations.map(function(dest, index) {
               return (
@@ -808,9 +809,10 @@ const styles = StyleSheet.create({
   },
   popularTitle: {
     fontSize: 20,
-    fontWeight: '700',
-    color: '#1a1a1a',
-    marginBottom: 12,
+    fontWeight: '800',
+    color: '#0D47A1',
+    letterSpacing: 0.3,
+    marginBottom: 0,
   },
   destCard: {
     width: 140,
