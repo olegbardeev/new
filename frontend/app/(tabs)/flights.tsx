@@ -591,7 +591,7 @@ const styles = StyleSheet.create({
   searchArea: {
     width: '100%',
     paddingHorizontal: 20,
-    paddingTop: 16,
+    paddingTop: 8,
     paddingBottom: 8,
   },
   tripTypeRow: {
@@ -789,7 +789,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   searchButtonDisabled: {
-    backgroundColor: '#B0BEC5',
+    backgroundColor: '#1976D2',
+    opacity: 0.7,
   },
   searchButtonContent: {
     flexDirection: 'row',

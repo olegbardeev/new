@@ -561,7 +561,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   searchButtonDisabled: {
-    backgroundColor: '#B0BEC5',
+    backgroundColor: '#1976D2',
+    opacity: 0.7,
   },
   searchButtonText: {
     color: '#fff',
