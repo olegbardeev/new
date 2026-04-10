@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   header: {
-    minHeight: 180,
+    minHeight: 560,
     overflow: 'hidden',
   },
   parallaxBg: {
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     width: '100%',
-    height: 260,
+    height: 640,
   },
   headerOverlay: {
     flex: 1,

@@ -151,15 +151,13 @@ export default function HomeScreen() {
                 />
               </View>
             </View>
-          </View>
-        </View>
 
-        {/* Search Button - on gray area */}
-        <View style={styles.searchButtonWrap}>
-          <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
-            <Ionicons name="search" size={20} color="#fff" />
-            <Text style={[styles.searchButtonText, zhSpacing]}>{t('searchFlights')}</Text>
-          </TouchableOpacity>
+            {/* Search Button inside hero */}
+            <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+              <Ionicons name="search" size={20} color="#fff" />
+              <Text style={[styles.searchButtonText, zhSpacing]}>{t('searchFlights')}</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* Flight Deals Section */}
@@ -274,7 +272,7 @@ var styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   heroSection: {
-    minHeight: 440,
+    minHeight: 560,
     overflow: 'hidden',
   },
   parallaxBg: {
@@ -284,7 +282,7 @@ var styles = StyleSheet.create({
     right: 0,
     bottom: -40,
     width: '100%',
-    height: 520,
+    height: 640,
   },
   heroOverlay: {
     flex: 1,

@@ -427,7 +427,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   header: {
-    minHeight: 180,
+    minHeight: 560,
     overflow: 'hidden',
   },
   parallaxBg: {
@@ -436,7 +436,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     width: '100%',
-    height: 260,
+    height: 640,
   },
   headerOverlay: {
     flex: 1,
@@ -481,13 +481,13 @@ const styles = StyleSheet.create({
   glassInput: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 14,
     paddingHorizontal: 14,
     height: 52,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: 'rgba(255, 255, 255, 0.5)',
   },
   glassInputText: {
     flex: 1,
@@ -505,12 +505,12 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderRadius: 14,
     paddingHorizontal: 12,
     height: 52,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: 'rgba(255, 255, 255, 0.5)',
   },
   glassPassText: {
     flex: 1,

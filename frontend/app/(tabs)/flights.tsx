@@ -173,10 +173,8 @@ export default function FlightsScreen() {
               />
             </View>
             <Text style={[styles.headerSubtitle, zhSpacing]}>{t('compare800Airlines')}</Text>
-          </View>
-        </View>
 
-            {/* Search Area - Separate Glass Boxes - on grey area */}
+            {/* Search Area - Separate Glass Boxes on background */}
             <View style={styles.searchArea}>
               {/* Trip Type */}
               <View style={styles.tripTypeRow}>
@@ -286,6 +284,8 @@ export default function FlightsScreen() {
                 )}
               </TouchableOpacity>
             </View>
+          </View>
+        </View>
 
         {/* Search Results */}
         {hasSearched && (
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f7fa',
   },
   header: {
-    minHeight: 180,
+    minHeight: 560,
     overflow: 'hidden',
   },
   parallaxBg: {
@@ -581,7 +581,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     width: '100%',
-    height: 260,
+    height: 640,
   },
   headerOverlay: {
     flex: 1,
