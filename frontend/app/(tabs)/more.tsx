@@ -163,34 +163,45 @@ export default function MoreScreen() {
                 resizeMode="contain"
               />
             </View>
+
+            {/* Language Selection - on the sand */}
+            <View style={styles.langArea}>
+              <View style={styles.langTitleRow}>
+                <View style={styles.langTitleLine} />
+                <Text style={styles.langTitleText}>
+                  {locale === 'ar' ? 'اللغة' : locale === 'zh' ? '语言' : 'LANGUAGE'}
+                </Text>
+                <View style={styles.langTitleLine} />
+              </View>
+              <View style={styles.languageRow}>
+                {LANGUAGES.map(function(lang) {
+                  var isSelected = locale === lang.code;
+                  return (
+                    <TouchableOpacity
+                      key={lang.code}
+                      style={[styles.langChip, isSelected && styles.langChipSelected]}
+                      onPress={function() { handleLanguageChange(lang.code); }}
+                    >
+                      <Text style={styles.langFlag}>{lang.flag}</Text>
+                      <Text style={[styles.langChipText, isSelected && styles.langChipTextSelected]}>
+                        {lang.nativeName}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
           </View>
+          <LinearGradient
+            colors={['transparent', 'rgba(255,255,255,0.7)', '#fff']}
+            style={styles.heroFade}
+          />
         </View>
 
-        {/* Language Selection - inline buttons with choose text */}
-        <View style={styles.section}>
-          <Text style={styles.chooseText}>
-            {locale === 'ar' ? 'يختار' : locale === 'zh' ? '选择' : 'choose'}
-          </Text>
-          <View style={styles.languageRow}>
-            {LANGUAGES.map(function(lang) {
-              var isSelected = locale === lang.code;
-              return (
-                <TouchableOpacity
-                  key={lang.code}
-                  style={[styles.langChip, isSelected && styles.langChipSelected]}
-                  onPress={function() { handleLanguageChange(lang.code); }}
-                >
-                  <Text style={[styles.langChipText, isSelected && styles.langChipTextSelected]}>
-                    {lang.nativeName}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        </View>
-
-        {/* Social Media Links */}
-        <View style={styles.socialRow}>
+        {/* Social Media Links - in white zone */}
+        <View style={styles.socialSection}>
+          <Text style={styles.socialTitle}>{locale === 'ar' ? 'تابعونا' : locale === 'zh' ? '关注我们' : 'Follow Us'}</Text>
+          <View style={styles.socialRow}>
           {SOCIAL_LINKS.map(function(social, index) {
             var socialColors = ['#E1306C', '#1877F2', '#000', '#0088cc'];
             var bgColors = ['#FDE8EF', '#E7F0FD', '#F0F0F0', '#E5F4FB'];
@@ -208,6 +219,7 @@ export default function MoreScreen() {
               </TouchableOpacity>
             );
           })}
+        </View>
         </View>
 
         {/* Popular Destinations */}
@@ -459,39 +471,87 @@ var styles = StyleSheet.create({
     marginLeft: 12,
   },
   chooseText: {
-    fontSize: 28,
-    fontWeight: '300',
-    color: 'rgba(25, 118, 210, 0.25)',
+    fontSize: 14,
+    color: '#999',
     textAlign: 'center',
-    letterSpacing: 8,
-    textTransform: 'lowercase',
-    marginBottom: 16,
+    marginBottom: 8,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
+  langArea: {
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: 40,
+  },
+  langTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
+  },
+  langTitleLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.35)',
+  },
+  langTitleText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: 'rgba(255,255,255,0.75)',
+    letterSpacing: 3,
+    marginHorizontal: 12,
+  },
+  langFlag: {
+    fontSize: 20,
+    marginRight: 8,
   },
   languageRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: 12,
+    gap: 10,
   },
   langChip: {
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 24,
-    backgroundColor: '#fff',
-    borderWidth: 2,
-    borderColor: '#E3F2FD',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 25,
+    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   langChipSelected: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
     borderColor: '#1976D2',
   },
   langChipText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1976D2',
+    fontSize: 14,
+    fontWeight: '700',
+    color: 'rgba(255,255,255,0.9)',
   },
   langChipTextSelected: {
     color: '#1976D2',
-    fontWeight: '700',
+  },
+  heroFade: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 50,
+  },
+  socialSection: {
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 8,
+    alignItems: 'center',
+  },
+  socialTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#999',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+    marginBottom: 12,
   },
   socialRow: {
     flexDirection: 'row',
