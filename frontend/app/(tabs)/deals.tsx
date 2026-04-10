@@ -274,11 +274,6 @@ export default function DealsScreen() {
                   style={[styles.tab, activeTab === tab.key && styles.activeTab]}
                   onPress={function() { setActiveTab(tab.key); }}
                 >
-                  <Ionicons
-                    name={tab.icon}
-                    size={18}
-                    color={activeTab === tab.key ? '#1976D2' : 'rgba(255,255,255,0.8)'}
-                  />
                   <Text style={[styles.tabText, activeTab === tab.key && styles.activeTabText]}>
                     {tab.label}
                   </Text>
@@ -380,22 +375,24 @@ const styles = StyleSheet.create({
   },
   tabArea: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 8,
     marginTop: 30,
-    paddingHorizontal: 10,
+    width: '100%',
+    paddingHorizontal: 20,
   },
   tabContainer: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 8,
     marginTop: 30,
-    paddingHorizontal: 10,
+    width: '100%',
+    paddingHorizontal: 20,
   },
   tab: {
     flex: 1,
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 8,
     borderRadius: 25,
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
     borderWidth: 1,
@@ -406,10 +403,9 @@ const styles = StyleSheet.create({
     borderColor: '#1976D2',
   },
   tabText: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '700',
     color: 'rgba(255,255,255,0.85)',
-    marginLeft: 6,
   },
   activeTabText: {
     color: '#1976D2',
