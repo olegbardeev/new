@@ -375,6 +375,7 @@ export default function FlightsScreen() {
         {!hasSearched && (
           <View style={styles.dealsSection}>
             <Text style={styles.dealsSectionTitle}>{t('todaysFlightDeals')}</Text>
+            <View style={styles.sectionAccent} />
             {flightDeals.map(function(deal, index) {
               return (
                 <TouchableOpacity
@@ -1088,8 +1089,17 @@ const styles = StyleSheet.create({
   },
   dealsSectionTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#0D47A1',
+    letterSpacing: 0.3,
+    marginBottom: 0,
+  },
+  sectionAccent: {
+    width: 32,
+    height: 3,
+    backgroundColor: '#1976D2',
+    borderRadius: 2,
+    marginTop: 6,
     marginBottom: 12,
   },
   dealCard: {

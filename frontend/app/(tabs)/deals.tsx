@@ -103,6 +103,7 @@ export default function DealsScreen() {
     return (
       <View style={styles.dealsContainer}>
         <Text style={styles.sectionTitle}>Flight Deals of the Day</Text>
+        <View style={styles.sectionAccent} />
         <Text style={styles.sectionSubtitle}>Best prices worldwide — updated every 6 hours</Text>
         {flightDeals.map(function(deal, index) {
           return (
@@ -137,6 +138,7 @@ export default function DealsScreen() {
     return (
       <View style={styles.dealsContainer}>
         <Text style={styles.sectionTitle}>Hotel Deals of the Day</Text>
+        <View style={styles.sectionAccent} />
         <Text style={styles.sectionSubtitle}>Handpicked luxury stays at unbeatable prices</Text>
         {hotelDeals.map(function(hotel, index) {
           return (
@@ -183,6 +185,7 @@ export default function DealsScreen() {
     return (
       <View style={styles.dealsContainer}>
         <Text style={styles.sectionTitle}>Flight + Hotel Packages</Text>
+        <View style={styles.sectionAccent} />
         <Text style={styles.sectionSubtitle}>All-in-one travel bundles at the best value</Text>
         {packageDeals.map(function(pkg, index) {
           return (
@@ -374,8 +377,16 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#0D47A1',
+    letterSpacing: 0.3,
+  },
+  sectionAccent: {
+    width: 32,
+    height: 3,
+    backgroundColor: '#1976D2',
+    borderRadius: 2,
+    marginTop: 6,
   },
   sectionSubtitle: {
     fontSize: 14,

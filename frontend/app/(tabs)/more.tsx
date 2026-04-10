@@ -225,6 +225,7 @@ export default function MoreScreen() {
         {/* Popular Destinations */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('popularFlightsDoha')}</Text>
+          <View style={[styles.sectionAccent, isRTL && { alignSelf: 'flex-end' }]} />
           <Text style={[styles.sectionSubtitle, isRTL && styles.textRight]}>{t('mostSearched')}</Text>
           
           {loading ? (
@@ -270,6 +271,7 @@ export default function MoreScreen() {
         {/* Travel Services */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('travelServices')}</Text>
+          <View style={[styles.sectionAccent, isRTL && { alignSelf: 'flex-end' }]} />
           <Text style={[styles.sectionSubtitle, isRTL && styles.textRight]}>{t('essentialTools')}</Text>
           
           {TRAVEL_SERVICES.map(function(service, index) {
@@ -439,8 +441,16 @@ var styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#0D47A1',
+    letterSpacing: 0.3,
+  },
+  sectionAccent: {
+    width: 32,
+    height: 3,
+    backgroundColor: '#1976D2',
+    borderRadius: 2,
+    marginTop: 6,
   },
   sectionSubtitle: {
     fontSize: 14,

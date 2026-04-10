@@ -169,7 +169,10 @@ export default function HomeScreen() {
         {/* Flight Deals Section */}
         <View style={styles.section}>
           <View style={[styles.sectionHeader, { flexDirection: flexDirection }]}>
-            <Text style={styles.sectionTitle}>{t('flightDeals')}</Text>
+            <View>
+              <Text style={styles.sectionTitle}>{t('flightDeals')}</Text>
+              <View style={styles.sectionAccent} />
+            </View>
             <TouchableOpacity onPress={function() { router.push('/deals'); }}>
               <Text style={styles.seeAll}>{t('seeAll')}</Text>
             </TouchableOpacity>
@@ -209,7 +212,10 @@ export default function HomeScreen() {
         {/* Hotel Deals Section */}
         <View style={styles.section}>
           <View style={[styles.sectionHeader, { flexDirection: flexDirection }]}>
-            <Text style={[styles.sectionTitle, zhSpacing]}>{t('hotelDeals')}</Text>
+            <View>
+              <Text style={[styles.sectionTitle, zhSpacing]}>{t('hotelDeals')}</Text>
+              <View style={styles.sectionAccent} />
+            </View>
             <TouchableOpacity onPress={function() { router.push('/hotels'); }}>
               <Text style={styles.seeAll}>{t('seeAll')}</Text>
             </TouchableOpacity>
@@ -253,6 +259,7 @@ export default function HomeScreen() {
         {/* Partners Section */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, isRTL && styles.textRight, zhSpacing]}>{t('trustedPartners')}</Text>
+          <View style={[styles.sectionAccent, isRTL && { alignSelf: 'flex-end' }]} />
           <View style={styles.partnersGrid}>
             {[
               { name: 'Aviasales', icon: 'airplane-outline' },
@@ -458,6 +465,13 @@ var styles = StyleSheet.create({
     fontWeight: '800',
     color: '#0D47A1',
     letterSpacing: 0.3,
+  },
+  sectionAccent: {
+    width: 32,
+    height: 3,
+    backgroundColor: '#1976D2',
+    borderRadius: 2,
+    marginTop: 6,
   },
   seeAll: {
     fontSize: 14,

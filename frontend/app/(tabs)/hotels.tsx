@@ -207,6 +207,7 @@ export default function HotelsScreen() {
         {/* Hotel Deals */}
         <View style={styles.dealsSection}>
           <Text style={styles.dealsSectionTitle}>{t('hotelDealsOfDay')}</Text>
+          <View style={styles.sectionAccent} />
           <Text style={styles.dealsSectionSubtitle}>{t('handpickedStays')}</Text>
           
           {loading ? (
@@ -690,8 +691,16 @@ const styles = StyleSheet.create({
   },
   dealsSectionTitle: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#0D47A1',
+    letterSpacing: 0.3,
+  },
+  sectionAccent: {
+    width: 32,
+    height: 3,
+    backgroundColor: '#1976D2',
+    borderRadius: 2,
+    marginTop: 6,
   },
   dealsSectionSubtitle: {
     fontSize: 14,
