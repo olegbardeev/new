@@ -83,6 +83,8 @@ var SOCIAL_LINKS = [
 
 export default function MoreScreen() {
   var { locale, isRTL, setLocale } = useLanguageStore();
+  var isZH = locale === 'zh';
+  var zhSpacing = isZH ? { letterSpacing: 2 } : null;
   var [destinations, setDestinations] = useState([]);
   var [loading, setLoading] = useState(true);
   var [showLanguageModal, setShowLanguageModal] = useState(false);

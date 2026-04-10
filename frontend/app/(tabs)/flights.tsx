@@ -42,6 +42,8 @@ export default function FlightsScreen() {
   } = useSearchStore();
 
   var { locale, isRTL } = useLanguageStore();
+  var isZH = locale === 'zh';
+  var zhSpacing = isZH ? { letterSpacing: 2 } : null;
 
   const [showDepartPicker, setShowDepartPicker] = useState(false);
   const [showReturnPicker, setShowReturnPicker] = useState(false);
@@ -152,7 +154,7 @@ export default function FlightsScreen() {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.headerSubtitle}>{t('compare800Airlines')}</Text>
+            <Text style={[styles.headerSubtitle, zhSpacing]}>{t('compare800Airlines')}</Text>
           </View>
         </ImageBackground>
 

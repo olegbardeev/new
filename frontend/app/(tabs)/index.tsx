@@ -27,6 +27,8 @@ export default function HomeScreen() {
   var router = useRouter();
   var { origin, destination, setOrigin, setDestination } = useSearchStore();
   var { locale, isRTL, loadSavedLocale } = useLanguageStore();
+  var isZH = locale === 'zh';
+  var zhSpacing = isZH ? { letterSpacing: 2 } : null;
   var [flightDeals, setFlightDeals] = useState([]);
   var [hotelDeals, setHotelDeals] = useState([]);
   var [loading, setLoading] = useState(true);
@@ -90,17 +92,17 @@ export default function HomeScreen() {
                   resizeMode="contain"
                 />
               </View>
-              <Text style={styles.heroTagline}>
+              <Text style={[styles.heroTagline, zhSpacing]}>
                 {t('flightsHotelsWorldwide')}
               </Text>
-              <Text style={styles.heroSubtitle}>
+              <Text style={[styles.heroSubtitle, zhSpacing]}>
                 {t('compareFlightsHotels')}
               </Text>
             </View>
 
             {/* Subtitles + Search grouped together */}
             <View style={styles.searchArea}>
-              <Text style={[styles.searchTitle, isRTL && styles.textRight]}>{t('quickSearch')}</Text>
+              <Text style={[styles.searchTitle, isRTL && styles.textRight, zhSpacing]}>{t('quickSearch')}</Text>
               <View style={styles.glassInput}>
                 <Ionicons name="airplane-outline" size={20} color="#1976D2" />
                 <TextInput
@@ -138,7 +140,7 @@ export default function HomeScreen() {
         <View style={styles.searchButtonWrap}>
           <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
             <Ionicons name="search" size={20} color="#fff" />
-            <Text style={styles.searchButtonText}>{t('searchFlights')}</Text>
+            <Text style={[styles.searchButtonText, zhSpacing]}>{t('searchFlights')}</Text>
           </TouchableOpacity>
         </View>
 
@@ -180,7 +182,7 @@ export default function HomeScreen() {
         {/* Hotel Deals Section */}
         <View style={styles.section}>
           <View style={[styles.sectionHeader, { flexDirection: flexDirection }]}>
-            <Text style={styles.sectionTitle}>{t('hotelDeals')}</Text>
+            <Text style={[styles.sectionTitle, zhSpacing]}>{t('hotelDeals')}</Text>
             <TouchableOpacity onPress={function() { router.push('/hotels'); }}>
               <Text style={styles.seeAll}>{t('seeAll')}</Text>
             </TouchableOpacity>
@@ -222,7 +224,7 @@ export default function HomeScreen() {
 
         {/* Partners Section */}
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, isRTL && styles.textRight]}>{t('trustedPartners')}</Text>
+          <Text style={[styles.sectionTitle, isRTL && styles.textRight, zhSpacing]}>{t('trustedPartners')}</Text>
           <View style={styles.partnersGrid}>
             {[
               { name: 'Aviasales', icon: 'airplane-outline' },

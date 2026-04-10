@@ -25,6 +25,8 @@ const { width } = Dimensions.get('window');
 
 export default function HotelsScreen() {
   var { locale, isRTL } = useLanguageStore();
+  var isZH = locale === 'zh';
+  var zhSpacing = isZH ? { letterSpacing: 2 } : null;
   const [destination, setDestination] = useState('');
   const [checkInDate, setCheckInDate] = useState(addDays(new Date(), 7));
   const [checkOutDate, setCheckOutDate] = useState(addDays(new Date(), 10));
@@ -117,7 +119,7 @@ export default function HotelsScreen() {
                 resizeMode="contain"
               />
             </View>
-            <Text style={styles.headerSubtitle}>{t('bestHotelRates')}</Text>
+            <Text style={[styles.headerSubtitle, zhSpacing]}>{t('bestHotelRates')}</Text>
           </View>
         </ImageBackground>
 

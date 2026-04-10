@@ -22,6 +22,8 @@ var screenWidth = Dimensions.get('window').width;
 export default function DealsScreen() {
   var router = useRouter();
   var { locale, isRTL } = useLanguageStore();
+  var isZH = locale === 'zh';
+  var zhSpacing = isZH ? { letterSpacing: 2 } : null;
   var [activeTab, setActiveTab] = useState('flights');
   var [flightDeals, setFlightDeals] = useState([]);
   var [hotelDeals, setHotelDeals] = useState([]);
@@ -236,7 +238,7 @@ export default function DealsScreen() {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.headerSubtitle}>{t('exclusiveOffers')}</Text>
+          <Text style={[styles.headerSubtitle, zhSpacing]}>{t('exclusiveOffers')}</Text>
         </View>
       </ImageBackground>
 
