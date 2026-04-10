@@ -703,14 +703,14 @@ const styles = StyleSheet.create({
   },
   hotelCard: {
     backgroundColor: '#fff',
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: 16,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: '#1976D2',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    elevation: 5,
   },
   hotelImage: {
     width: '100%',
@@ -805,7 +805,7 @@ const styles = StyleSheet.create({
   destCard: {
     width: 140,
     height: 100,
-    borderRadius: 12,
+    borderRadius: 16,
     marginRight: 12,
     overflow: 'hidden',
   },
