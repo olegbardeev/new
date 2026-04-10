@@ -67,7 +67,7 @@ var PARTNERS = [
   { name: 'Booking.com', desc: 'Best price guarantee', icon: 'bed', link: 'https://booking.tpm.li/Kl4rYjWG' },
   { name: 'Klook', desc: 'Tours & experiences', icon: 'ticket', link: 'https://klook.tpm.li/LRNDhOO1' },
   { name: 'GetYourGuide', desc: 'Activities worldwide', icon: 'compass', link: 'https://getyourguide.tpm.li/dsBioUW6' },
-  { name: 'Discover Cars', desc: 'Car rentals', icon: 'car-sport', link: 'https://discovercars.tpm.li/abc123' },
+  { name: 'Discover Cars', desc: 'Car rentals', icon: 'car-sport', link: 'https://discovercars.tpm.li/KVaViQVC' },
 ];
 
 var LANGUAGES = [

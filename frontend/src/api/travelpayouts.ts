@@ -5,7 +5,7 @@ import { FlightDeal, FlightSearchResult, HotelDeal, PackageDeal, PopularDestinat
 
 // Affiliate Configuration
 export const AFFILIATE_CONFIG = {
-  TRAVELPAYOUTS_TOKEN: '8fea19c0835b386e14d73d698bdb0b28',
+  TRAVELPAYOUTS_TOKEN: '5765bf3c0751af498ff20ca735acb135',
   TRAVELPAYOUTS_MARKER: '338014',
   AGODA_CID: '1827032',
 };
@@ -245,9 +245,9 @@ function generateFlightDeepLink(
   const depart = departDate ? format(departDate, 'ddMM') : format(new Date(), 'ddMM');
   const ret = returnDate ? format(returnDate, 'ddMM') : '';
   
-  // Aviasales deeplink format
+  // Aviasales deeplink format with affiliate tracking
   const searchParams = `${origin}${depart}${destination}${ret}1`;
-  return `https://www.aviasales.com/search/${searchParams}?marker=${AFFILIATE_CONFIG.TRAVELPAYOUTS_MARKER}`;
+  return `https://aviasales.tpm.li/xnd9Kxd1?search=${searchParams}`;
 }
 
 function getAirlineName(code: string): string {

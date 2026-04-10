@@ -262,18 +262,24 @@ export default function HomeScreen() {
           <View style={[styles.sectionAccent, isRTL && { alignSelf: 'flex-end' }]} />
           <View style={styles.partnersGrid}>
             {[
-              { name: 'Aviasales', icon: 'airplane-outline' },
-              { name: 'Booking.com', icon: 'bed-outline' },
-              { name: 'Trip.com', icon: 'globe-outline' },
-              { name: 'Agoda', icon: 'business-outline' },
+              { name: 'Aviasales', icon: 'airplane-outline', link: 'https://aviasales.tpm.li/xnd9Kxd1' },
+              { name: 'Booking', icon: 'bed-outline', link: 'https://booking.tpm.li/Kl4rYjWG' },
+              { name: 'Trip.com', icon: 'globe-outline', link: 'https://trip.tpm.li/Rj1jLSiq' },
+              { name: 'Agoda', icon: 'business-outline', link: 'https://www.agoda.com/?cid=1827032' },
+              { name: 'Klook', icon: 'ticket-outline', link: 'https://klook.tpm.li/LRNDhOO1' },
+              { name: 'GetYourGuide', icon: 'compass-outline', link: 'https://getyourguide.tpm.li/dsBioUW6' },
+              { name: 'DiscoverCars', icon: 'car-sport-outline', link: 'https://discovercars.tpm.li/KVaViQVC' },
+              { name: 'Airalo', icon: 'wifi-outline', link: 'https://airalo.tpm.li/6atKhlXF' },
             ].map(function(partner, index) {
               return (
-                <View key={index} style={styles.partnerItem}>
+                <TouchableOpacity key={index} style={styles.partnerItem} onPress={function() {
+                  router.push('/browser?url=' + encodeURIComponent(partner.link));
+                }} activeOpacity={0.7}>
                   <View style={styles.partnerIcon}>
                     <Ionicons name={partner.icon} size={24} color="#1976D2" />
                   </View>
                   <Text style={styles.partnerName}>{partner.name}</Text>
-                </View>
+                </TouchableOpacity>
               );
             })}
           </View>
