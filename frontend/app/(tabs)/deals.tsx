@@ -16,6 +16,7 @@ import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
+import { DealsRowSkeleton } from '../../src/components/Skeleton';
 
 var screenWidth = Dimensions.get('window').width;
 
@@ -246,7 +247,7 @@ export default function DealsScreen() {
 
       <ScrollView showsVerticalScrollIndicator={false}>
         {loading ? (
-          <ActivityIndicator size="large" color="#1976D2" style={styles.loader} />
+          <DealsRowSkeleton count={3} />
         ) : (
           <View>
             {activeTab === 'flights' && renderFlightDeals()}

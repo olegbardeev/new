@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   ActivityIndicator,
   Dimensions,
   I18nManager,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -19,8 +20,10 @@ import * as Linking from 'expo-linking';
 import { useSearchStore } from '../../src/store/searchStore';
 import { travelpayoutsApi } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
+import { DealsRowSkeleton, HotelsRowSkeleton } from '../../src/components/Skeleton';
 
 var screenWidth = Dimensions.get('window').width;
+var AnimatedImageBg = Animated.createAnimatedComponent(ImageBackground);
 var CARD_WIDTH = screenWidth * 0.7;
 
 export default function HomeScreen() {
@@ -73,16 +76,32 @@ export default function HomeScreen() {
   }
 
   var flexDirection = isRTL ? 'row-reverse' : 'row';
+  var scrollY = useRef(new Animated.Value(0)).current;
+  var parallaxTranslate = scrollY.interpolate({
+    inputRange: [0, 300],
+    outputRange: [0, -80],
+    extrapolate: 'clamp',
+  });
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Hero Section with Background Image */}
-        <ImageBackground
-          source={require('../../assets/images/header-bg.png')}
-          style={styles.heroSection}
-          resizeMode="cover"
-        >
+      <Animated.ScrollView
+        showsVerticalScrollIndicator={false}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: false }
+        )}
+        scrollEventThrottle={16}
+      >
+        {/* Hero Section with Parallax Background */}
+        <View style={styles.heroSection}>
+          <AnimatedImageBg
+            source={require('../../assets/images/header-bg.png')}
+            style={[styles.parallaxBg, { transform: [{ translateY: parallaxTranslate }] }]}
+            resizeMode="cover"
+          >
+            <View />
+          </AnimatedImageBg>
           <View style={styles.heroOverlay}>
             <View style={styles.heroContent}>
               <View style={styles.glassContainer}>
@@ -100,7 +119,6 @@ export default function HomeScreen() {
               </Text>
             </View>
 
-            {/* Subtitles + Search grouped together */}
             <View style={styles.searchArea}>
               <Text style={[styles.searchTitle, isRTL && styles.textRight, zhSpacing]}>{t('quickSearch')}</Text>
               <View style={styles.glassInput}>
@@ -134,7 +152,7 @@ export default function HomeScreen() {
               </View>
             </View>
           </View>
-        </ImageBackground>
+        </View>
 
         {/* Search Button - on gray area */}
         <View style={styles.searchButtonWrap}>
@@ -153,7 +171,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </View>
           {loading ? (
-            <ActivityIndicator size="large" color="#1976D2" style={styles.loader} />
+            <DealsRowSkeleton count={3} />
           ) : (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dealsScroll}>
               {flightDeals.map(function(deal, index) {
@@ -188,7 +206,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </View>
           {loading ? (
-            <ActivityIndicator size="large" color="#1976D2" style={styles.loader} />
+            <HotelsRowSkeleton count={3} />
           ) : (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dealsScroll}>
               {hotelDeals.map(function(hotel, index) {
@@ -245,7 +263,7 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.bottomPadding} />
-      </ScrollView>
+      </Animated.ScrollView>
     </SafeAreaView>
   );
 }
@@ -257,6 +275,16 @@ var styles = StyleSheet.create({
   },
   heroSection: {
     minHeight: 440,
+    overflow: 'hidden',
+  },
+  parallaxBg: {
+    position: 'absolute',
+    top: -40,
+    left: 0,
+    right: 0,
+    bottom: -40,
+    width: '100%',
+    height: 520,
   },
   heroOverlay: {
     flex: 1,

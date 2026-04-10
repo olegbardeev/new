@@ -20,6 +20,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { format, addDays } from 'date-fns';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
+import { HotelsRowSkeleton } from '../../src/components/Skeleton';
 
 const { width } = Dimensions.get('window');
 
@@ -190,7 +191,7 @@ export default function HotelsScreen() {
           <Text style={styles.dealsSectionSubtitle}>{t('handpickedStays')}</Text>
           
           {loading ? (
-            <ActivityIndicator size="large" color="#1976D2" style={styles.loader} />
+            <HotelsRowSkeleton count={3} />
           ) : (
             hotelDeals.map(function(hotel, index) {
               return (
