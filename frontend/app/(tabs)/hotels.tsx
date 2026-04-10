@@ -139,10 +139,8 @@ export default function HotelsScreen() {
               />
             </View>
             <Text style={[styles.headerSubtitle, zhSpacing]}>{t('bestHotelRates')}</Text>
-          </View>
-        </View>
 
-            {/* Search Area - on grey background */}
+            {/* Search Area - glass boxes on background */}
             <View style={styles.searchArea}>
               {/* Destination */}
               <View style={styles.glassInput}>
@@ -202,6 +200,8 @@ export default function HotelsScreen() {
                 <Text style={styles.searchButtonText}>{t('searchHotels')}</Text>
               </TouchableOpacity>
             </View>
+          </View>
+        </View>
 
         {/* Hotel Deals */}
         <View style={styles.dealsSection}>
