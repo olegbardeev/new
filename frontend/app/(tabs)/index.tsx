@@ -349,7 +349,7 @@ var styles = StyleSheet.create({
     alignItems: 'center',
   },
   searchButton: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     borderRadius: 14,
     height: 48,
     flexDirection: 'row',

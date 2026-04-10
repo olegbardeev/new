@@ -782,14 +782,14 @@ const styles = StyleSheet.create({
     color: '#1a1a1a',
   },
   searchButton: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     borderRadius: 8,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',
   },
   searchButtonDisabled: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     opacity: 0.7,
   },
   searchButtonContent: {
