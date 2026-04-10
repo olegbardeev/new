@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/flights", tags=["flights"])
 
 # Travelpayouts configuration
-TRAVELPAYOUTS_TOKEN = "5765bf3c0751af498ff20ca735acb135"
+TRAVELPAYOUTS_TOKEN = "8fea19c0835b386e14d73d698bdb0b28"
 TRAVELPAYOUTS_MARKER = "338014"
 TRAVELPAYOUTS_BASE = "https://api.travelpayouts.com"
 

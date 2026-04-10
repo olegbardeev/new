@@ -426,6 +426,7 @@ var styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: 'rgba(0,0,0,0.5)',
+    outlineStyle: 'none',
   },
   swapRow: {
     alignItems: 'center',

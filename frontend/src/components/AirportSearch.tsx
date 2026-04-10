@@ -167,6 +167,7 @@ var styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: '#1a1a1a',
+    outlineStyle: 'none',
   },
   dropdown: {
     backgroundColor: '#fff',

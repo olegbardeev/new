@@ -648,6 +648,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#1a1a1a',
+    outlineStyle: 'none',
   },
   inputLabelWrap: {
     flex: 1,
