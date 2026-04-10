@@ -18,15 +18,20 @@ export default function TabLayout() {
         tabBarActiveTintColor: '#1976D2',
         tabBarInactiveTintColor: '#999',
         tabBarStyle: {
-          backgroundColor: '#fff',
-          borderTopWidth: 1,
-          borderTopColor: '#e0e0e0',
+          backgroundColor: 'rgba(255,255,255,0.97)',
+          borderTopWidth: 0.5,
+          borderTopColor: 'rgba(25, 118, 210, 0.12)',
           ...Platform.select({
             ios: { height: 88, paddingBottom: 28 },
             android: { height: 64, paddingBottom: 8 },
             web: { height: 56, paddingBottom: 2, paddingTop: 2 },
           }),
           paddingTop: 4,
+          shadowColor: '#1976D2',
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.06,
+          shadowRadius: 8,
+          elevation: 8,
         },
         tabBarLabelStyle: {
           fontSize: 10,

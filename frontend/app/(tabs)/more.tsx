@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
@@ -191,16 +192,18 @@ export default function MoreScreen() {
         {/* Social Media Links */}
         <View style={styles.socialRow}>
           {SOCIAL_LINKS.map(function(social, index) {
+            var socialColors = ['#E1306C', '#1877F2', '#000', '#0088cc'];
+            var bgColors = ['#FDE8EF', '#E7F0FD', '#F0F0F0', '#E5F4FB'];
             return (
               <TouchableOpacity
                 key={index}
-                style={styles.socialButton}
+                style={[styles.socialButton, { backgroundColor: bgColors[index] }]}
                 onPress={function() { openLink(social.url); }}
               >
                 {social.icon === 'x-logo' ? (
-                  <Text style={styles.xIcon}>X</Text>
+                  <Text style={[styles.xIcon, { color: socialColors[index] }]}>X</Text>
                 ) : (
-                  <Ionicons name={social.icon} size={24} color="#1976D2" />
+                  <Ionicons name={social.icon} size={24} color={socialColors[index]} />
                 )}
               </TouchableOpacity>
             );

@@ -1,35 +1,64 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Dimensions } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withRepeat,
   withTiming,
+  Easing,
   interpolate,
 } from 'react-native-reanimated';
+import { LinearGradient } from 'expo-linear-gradient';
 
-function SkeletonPulse({ style }: { style?: any }) {
-  var opacity = useSharedValue(0.3);
+var SCREEN_WIDTH = Dimensions.get('window').width;
+
+function SkeletonShimmer({ style }: { style?: any }) {
+  var translateX = useSharedValue(-1);
 
   useEffect(function () {
-    opacity.value = withRepeat(withTiming(1, { duration: 1000 }), -1, true);
+    translateX.value = withRepeat(
+      withTiming(1, { duration: 1200, easing: Easing.ease }),
+      -1,
+      false
+    );
   }, []);
 
-  var animStyle = useAnimatedStyle(function () {
-    return { opacity: opacity.value };
+  var shimmerStyle = useAnimatedStyle(function () {
+    return {
+      transform: [
+        {
+          translateX: interpolate(
+            translateX.value,
+            [-1, 1],
+            [-SCREEN_WIDTH, SCREEN_WIDTH]
+          ),
+        },
+      ],
+    };
   });
 
-  return <Animated.View style={[styles.pulse, style, animStyle]} />;
+  return (
+    <View style={[styles.shimmerBase, style]}>
+      <Animated.View style={[styles.shimmerWave, shimmerStyle]}>
+        <LinearGradient
+          colors={['transparent', 'rgba(255,255,255,0.5)', 'transparent']}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
+    </View>
+  );
 }
 
 export function DealCardSkeleton() {
   return (
     <View style={styles.dealCard}>
-      <SkeletonPulse style={styles.dealImage} />
+      <SkeletonShimmer style={styles.dealImage} />
       <View style={styles.dealInfo}>
-        <SkeletonPulse style={styles.textLine} />
-        <SkeletonPulse style={styles.textLineShort} />
-        <SkeletonPulse style={styles.priceLine} />
+        <SkeletonShimmer style={styles.textLine} />
+        <SkeletonShimmer style={styles.textLineShort} />
+        <SkeletonShimmer style={styles.priceLine} />
       </View>
     </View>
   );
@@ -38,13 +67,13 @@ export function DealCardSkeleton() {
 export function HotelCardSkeleton() {
   return (
     <View style={styles.hotelCard}>
-      <SkeletonPulse style={styles.hotelImage} />
+      <SkeletonShimmer style={styles.hotelImage} />
       <View style={styles.hotelInfo}>
-        <SkeletonPulse style={styles.textLine} />
-        <SkeletonPulse style={styles.textLineShort} />
+        <SkeletonShimmer style={styles.textLine} />
+        <SkeletonShimmer style={styles.textLineShort} />
         <View style={styles.priceRow}>
-          <SkeletonPulse style={styles.priceSmall} />
-          <SkeletonPulse style={styles.priceLine} />
+          <SkeletonShimmer style={styles.priceSmall} />
+          <SkeletonShimmer style={styles.priceLine} />
         </View>
       </View>
     </View>
@@ -54,8 +83,8 @@ export function HotelCardSkeleton() {
 export function DestinationCardSkeleton() {
   return (
     <View style={styles.destCard}>
-      <SkeletonPulse style={styles.destImage} />
-      <SkeletonPulse style={styles.destText} />
+      <SkeletonShimmer style={styles.destImage} />
+      <SkeletonShimmer style={styles.destText} />
     </View>
   );
 }
@@ -81,27 +110,32 @@ export function HotelsRowSkeleton({ count = 3 }: { count?: number }) {
 }
 
 var styles = StyleSheet.create({
-  pulse: {
-    backgroundColor: '#E0E0E0',
+  shimmerBase: {
+    backgroundColor: '#E8EEF4',
     borderRadius: 8,
+    overflow: 'hidden',
+  },
+  shimmerWave: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
   },
   dealCard: {
     width: 200,
     marginRight: 12,
-    borderRadius: 14,
+    borderRadius: 16,
     backgroundColor: '#fff',
     overflow: 'hidden',
   },
   dealImage: {
     width: '100%',
-    height: 120,
+    height: 130,
     borderRadius: 0,
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
   },
   dealInfo: {
-    padding: 10,
-    gap: 6,
+    padding: 12,
+    gap: 8,
   },
   textLine: {
     height: 14,
@@ -121,7 +155,7 @@ var styles = StyleSheet.create({
   hotelCard: {
     width: 200,
     marginRight: 12,
-    borderRadius: 14,
+    borderRadius: 16,
     backgroundColor: '#fff',
     overflow: 'hidden',
   },
@@ -129,12 +163,12 @@ var styles = StyleSheet.create({
     width: '100%',
     height: 110,
     borderRadius: 0,
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
   },
   hotelInfo: {
-    padding: 10,
-    gap: 6,
+    padding: 12,
+    gap: 8,
   },
   priceRow: {
     flexDirection: 'row',
@@ -149,15 +183,15 @@ var styles = StyleSheet.create({
   destCard: {
     width: 140,
     marginRight: 12,
-    borderRadius: 14,
+    borderRadius: 16,
     backgroundColor: '#fff',
     overflow: 'hidden',
   },
   destImage: {
     width: '100%',
     height: 100,
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
   },
   destText: {
     height: 14,

@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSearchStore } from '../../src/store/searchStore';
 import { travelpayoutsApi } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
@@ -114,13 +115,18 @@ export default function HomeScreen() {
               <Text style={[styles.heroTagline, zhSpacing]}>
                 {t('flightsHotelsWorldwide')}
               </Text>
+              <View style={styles.taglineDivider} />
               <Text style={[styles.heroSubtitle, zhSpacing]}>
                 {t('compareFlightsHotels')}
               </Text>
             </View>
 
             <View style={styles.searchArea}>
-              <Text style={[styles.searchTitle, isRTL && styles.textRight, zhSpacing]}>{t('quickSearch')}</Text>
+              <View style={styles.searchTitleRow}>
+                <View style={styles.searchTitleLine} />
+                <Text style={[styles.searchTitle, isRTL && styles.textRight, zhSpacing]}>{t('quickSearch')}</Text>
+                <View style={styles.searchTitleLine} />
+              </View>
               <View style={styles.glassInput}>
                 <Ionicons name="airplane-outline" size={20} color="#1976D2" />
                 <TextInput
@@ -160,6 +166,11 @@ export default function HomeScreen() {
               </TouchableOpacity>
             </View>
           </View>
+          {/* Gradient fade from background to content */}
+          <LinearGradient
+            colors={['transparent', 'rgba(255,255,255,0.7)', '#fff']}
+            style={styles.heroFade}
+          />
         </View>
 
         {/* Flight Deals Section */}
@@ -179,9 +190,14 @@ export default function HomeScreen() {
                   <TouchableOpacity
                     key={index}
                     style={styles.dealCard}
+                    activeOpacity={0.85}
                     onPress={function() { openAffiliateLink(deal.link); }}
                   >
                     <Image source={{ uri: deal.image }} style={styles.dealImage} />
+                    <LinearGradient
+                      colors={['transparent', 'rgba(0,0,0,0.4)']}
+                      style={styles.imageGradient}
+                    />
                     <View style={styles.dealBadge}>
                       <Text style={styles.dealBadgeText}>-{deal.discount}%</Text>
                     </View>
@@ -214,6 +230,7 @@ export default function HomeScreen() {
                   <TouchableOpacity
                     key={index}
                     style={styles.hotelCard}
+                    activeOpacity={0.85}
                     onPress={function() { openAffiliateLink(hotel.link); }}
                   >
                     <Image source={{ uri: hotel.image }} style={styles.hotelImage} />
@@ -315,24 +332,35 @@ var styles = StyleSheet.create({
   },
   heroTagline: {
     fontSize: 26,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#fff',
     marginTop: 8,
     textAlign: 'center',
+    letterSpacing: 1.5,
     textShadowColor: 'rgba(0,0,0,0.4)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 4,
+    textTransform: 'uppercase',
+  },
+  taglineDivider: {
+    width: 40,
+    height: 2,
+    backgroundColor: 'rgba(255,255,255,0.6)',
+    marginVertical: 6,
+    borderRadius: 1,
   },
   heroSubtitle: {
-    fontSize: 19,
-    color: '#fff',
-    fontWeight: '600',
-    marginTop: 4,
+    fontSize: 16,
+    color: 'rgba(255,255,255,0.9)',
+    fontWeight: '400',
+    fontStyle: 'italic',
+    marginTop: 2,
     textAlign: 'center',
     paddingHorizontal: 20,
-    textShadowColor: 'rgba(0,0,0,0.4)',
+    letterSpacing: 0.5,
+    textShadowColor: 'rgba(0,0,0,0.3)',
     textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 4,
+    textShadowRadius: 3,
   },
   textRight: {
     textAlign: 'right',
@@ -343,10 +371,37 @@ var styles = StyleSheet.create({
     marginTop: 90,
   },
   searchTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#888',
-    marginBottom: 10,
+    fontSize: 14,
+    fontWeight: '600',
+    color: 'rgba(255,255,255,0.75)',
+    letterSpacing: 3,
+    textTransform: 'uppercase',
+    marginHorizontal: 12,
+  },
+  searchTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  searchTitleLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.3)',
+  },
+  heroFade: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 50,
+  },
+  imageGradient: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 60,
   },
   glassInput: {
     flexDirection: 'row',
