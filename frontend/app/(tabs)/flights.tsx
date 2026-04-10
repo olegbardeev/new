@@ -694,7 +694,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   tripTypeActive: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
   },
   tripTypeText: {
     fontSize: 14,
@@ -834,7 +834,7 @@ const styles = StyleSheet.create({
     height: 200,
   },
   doneButton: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: 'center',
@@ -962,7 +962,7 @@ const styles = StyleSheet.create({
   bookButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 8,
@@ -1023,7 +1023,7 @@ const styles = StyleSheet.create({
   compareButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: 12,

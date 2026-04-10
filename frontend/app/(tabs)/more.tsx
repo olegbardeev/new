@@ -538,7 +538,7 @@ var styles = StyleSheet.create({
     position: 'absolute',
     top: 8,
     right: 8,
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,

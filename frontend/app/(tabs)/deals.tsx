@@ -409,7 +409,7 @@ const styles = StyleSheet.create({
   bookNowButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 8,
@@ -592,7 +592,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   bookPackageButton: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,

@@ -602,7 +602,7 @@ const styles = StyleSheet.create({
     height: 200,
   },
   doneButton: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#42A5F5',
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: 'center',
