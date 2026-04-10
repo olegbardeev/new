@@ -424,7 +424,7 @@ export default function HotelsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: '#fff',
   },
   header: {
     minHeight: 560,
@@ -475,7 +475,7 @@ const styles = StyleSheet.create({
   searchArea: {
     width: '100%',
     paddingHorizontal: 20,
-    paddingTop: 16,
+    paddingTop: 60,
     paddingBottom: 8,
   },
   glassInput: {

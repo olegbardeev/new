@@ -153,10 +153,12 @@ export default function HomeScreen() {
             </View>
 
             {/* Search Button inside hero */}
-            <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
-              <Ionicons name="search" size={20} color="#fff" />
-              <Text style={[styles.searchButtonText, zhSpacing]}>{t('searchFlights')}</Text>
-            </TouchableOpacity>
+            <View style={styles.searchButtonWrap}>
+              <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+                <Ionicons name="search" size={20} color="#fff" />
+                <Text style={[styles.searchButtonText, zhSpacing]}>{t('searchFlights')}</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
 
@@ -269,7 +271,7 @@ export default function HomeScreen() {
 var styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: '#fff',
   },
   heroSection: {
     minHeight: 560,
@@ -378,17 +380,16 @@ var styles = StyleSheet.create({
   },
   searchButton: {
     backgroundColor: '#42A5F5',
-    borderRadius: 14,
-    height: 48,
+    borderRadius: 8,
+    height: 52,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 4,
   },
   searchButtonWrap: {
+    width: '100%',
     paddingHorizontal: 20,
-    paddingTop: 8,
-    paddingBottom: 4,
+    paddingTop: 4,
   },
   searchButtonText: {
     color: '#fff',

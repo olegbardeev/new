@@ -297,7 +297,7 @@ export default function DealsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: '#fff',
   },
   header: {
     minHeight: 560,
@@ -313,10 +313,11 @@ const styles = StyleSheet.create({
   },
   headerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 50, 120, 0.2)',
+    backgroundColor: 'transparent',
     padding: 20,
+    paddingTop: 20,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',

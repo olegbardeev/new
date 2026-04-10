@@ -176,7 +176,7 @@ export default function FlightsScreen() {
 
             {/* Search Area - Separate Glass Boxes on background */}
             <View style={styles.searchArea}>
-              {/* Trip Type */}
+              {/* Trip Type - separate glass buttons */}
               <View style={styles.tripTypeRow}>
                 <TouchableOpacity
                   style={[styles.tripTypeBtn, tripType === 'roundtrip' && styles.tripTypeBtnActive]}
@@ -199,15 +199,18 @@ export default function FlightsScreen() {
               {/* From */}
               <View style={styles.glassInput}>
                 <Ionicons name="airplane-outline" size={20} color="#1976D2" />
-                <TextInput
-                  style={styles.glassInputText}
-                  placeholder={t('fromIATA')}
-                  placeholderTextColor="rgba(0,0,0,0.45)"
-                  value={origin}
-                  onChangeText={setOrigin}
-                  autoCapitalize="characters"
-                  maxLength={3}
-                />
+                <View style={styles.inputLabelWrap}>
+                  <Text style={styles.inputLabel}>{t('fromIATA')}</Text>
+                  <TextInput
+                    style={styles.glassInputText}
+                    placeholder="DOH"
+                    placeholderTextColor="rgba(0,0,0,0.45)"
+                    value={origin}
+                    onChangeText={setOrigin}
+                    autoCapitalize="characters"
+                    maxLength={3}
+                  />
+                </View>
               </View>
 
               <View style={styles.swapRow}>
@@ -219,15 +222,18 @@ export default function FlightsScreen() {
               {/* To */}
               <View style={styles.glassInput}>
                 <Ionicons name="location-outline" size={20} color="#1976D2" />
-                <TextInput
-                  style={styles.glassInputText}
-                  placeholder={t('toIATA')}
-                  placeholderTextColor="rgba(0,0,0,0.45)"
-                  value={destination}
-                  onChangeText={setDestination}
-                  autoCapitalize="characters"
-                  maxLength={3}
-                />
+                <View style={styles.inputLabelWrap}>
+                  <Text style={styles.inputLabel}>{t('toIATA')}</Text>
+                  <TextInput
+                    style={styles.glassInputText}
+                    placeholder="DXB"
+                    placeholderTextColor="rgba(0,0,0,0.45)"
+                    value={destination}
+                    onChangeText={setDestination}
+                    autoCapitalize="characters"
+                    maxLength={3}
+                  />
+                </View>
               </View>
 
               {/* Dates */}
@@ -569,7 +575,7 @@ export default function FlightsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: '#fff',
   },
   header: {
     minHeight: 560,
@@ -625,9 +631,7 @@ const styles = StyleSheet.create({
   },
   tripTypeRow: {
     flexDirection: 'row',
-    backgroundColor: '#eee',
-    borderRadius: 14,
-    padding: 4,
+    gap: 8,
     marginBottom: 8,
   },
   glassInput: {
@@ -643,10 +647,19 @@ const styles = StyleSheet.create({
   },
   glassInputText: {
     flex: 1,
-    marginLeft: 10,
     fontSize: 16,
     fontWeight: '600',
-    color: 'rgba(0,0,0,0.5)',
+    color: '#1a1a1a',
+  },
+  inputLabelWrap: {
+    flex: 1,
+    marginLeft: 10,
+    justifyContent: 'center',
+  },
+  inputLabel: {
+    fontSize: 11,
+    color: '#666',
+    marginBottom: 1,
   },
   swapRow: {
     alignItems: 'center',
@@ -684,15 +697,17 @@ const styles = StyleSheet.create({
   },
   tripTypeBtn: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: 12,
     alignItems: 'center',
-    borderRadius: 10,
-    borderWidth: 1.5,
-    borderColor: 'transparent',
+    borderRadius: 14,
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
   },
   tripTypeBtnActive: {
-    backgroundColor: '#e8e8e8',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
     borderColor: '#1976D2',
+    borderWidth: 1.5,
   },
   tripTypeBtnText: {
     fontSize: 14,

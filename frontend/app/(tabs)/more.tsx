@@ -376,7 +376,7 @@ export default function MoreScreen() {
 var styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f7fa',
+    backgroundColor: '#fff',
   },
   header: {
     minHeight: 560,
@@ -394,8 +394,9 @@ var styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'transparent',
     padding: 20,
+    paddingTop: 20,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
   },
   glassContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.18)',
