@@ -203,7 +203,7 @@ export default function FlightsScreen() {
                   <Text style={styles.inputLabel}>{t('fromIATA')}</Text>
                   <TextInput
                     style={styles.glassInputText}
-                    placeholder="DOH"
+                    placeholder=""
                     placeholderTextColor="rgba(0,0,0,0.45)"
                     value={origin}
                     onChangeText={setOrigin}
@@ -226,7 +226,7 @@ export default function FlightsScreen() {
                   <Text style={styles.inputLabel}>{t('toIATA')}</Text>
                   <TextInput
                     style={styles.glassInputText}
-                    placeholder="DXB"
+                    placeholder=""
                     placeholderTextColor="rgba(0,0,0,0.45)"
                     value={destination}
                     onChangeText={setDestination}

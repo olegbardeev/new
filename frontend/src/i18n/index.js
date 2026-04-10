@@ -32,8 +32,8 @@ var en = {
   // Home Screen
   home: 'Home',
   quickSearch: 'Quick Search',
-  fromCity: 'From (e.g., DOH)',
-  toCity: 'To (e.g., DXB)',
+  fromCity: 'From',
+  toCity: 'To',
   searchFlights: 'Search Flights',
   flightDeals: 'Flight Deals',
   hotelDeals: 'Hotel Deals',
@@ -174,8 +174,8 @@ var ar = {
   // Home Screen
   home: 'الرئيسية',
   quickSearch: 'بحث سريع',
-  fromCity: 'من (مثال: DOH)',
-  toCity: 'إلى (مثال: DXB)',
+  fromCity: 'من',
+  toCity: 'إلى',
   searchFlights: 'بحث عن رحلات',
   flightDeals: 'عروض الطيران',
   hotelDeals: 'عروض الفنادق',
@@ -316,7 +316,7 @@ var zh = {
   // Home Screen
   home: '首页',
   quickSearch: '快速搜索',
-  fromCity: '出发地 (如: DOH)',
+  fromCity: '出发地',
   toCity: '到达',
   searchFlights: '搜索航班',
   flightDeals: '机票优惠',

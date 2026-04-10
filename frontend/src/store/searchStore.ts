@@ -3,7 +3,7 @@ import { addDays } from 'date-fns';
 import { SearchState } from '../types';
 
 export const useSearchStore = create<SearchState>((set) => ({
-  origin: 'DOH',
+  origin: '',
   destination: '',
   departDate: addDays(new Date(), 7),
   returnDate: addDays(new Date(), 14),
