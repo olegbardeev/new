@@ -5,6 +5,8 @@ import { SearchState } from '../types';
 export const useSearchStore = create<SearchState>((set) => ({
   origin: '',
   destination: '',
+  originDisplay: '',
+  destinationDisplay: '',
   departDate: addDays(new Date(), 7),
   returnDate: addDays(new Date(), 14),
   adults: 1,
@@ -13,6 +15,8 @@ export const useSearchStore = create<SearchState>((set) => ({
   tripType: 'roundtrip',
   setOrigin: (origin) => set({ origin: origin.toUpperCase() }),
   setDestination: (destination) => set({ destination: destination.toUpperCase() }),
+  setOriginDisplay: (originDisplay) => set({ originDisplay }),
+  setDestinationDisplay: (destinationDisplay) => set({ destinationDisplay }),
   setDepartDate: (departDate) => set({ departDate }),
   setReturnDate: (returnDate) => set({ returnDate }),
   setAdults: (adults) => set({ adults }),

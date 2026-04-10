@@ -56,6 +56,8 @@ export interface PopularDestination {
 export interface SearchState {
   origin: string;
   destination: string;
+  originDisplay: string;
+  destinationDisplay: string;
   departDate: Date;
   returnDate: Date;
   adults: number;
@@ -64,6 +66,8 @@ export interface SearchState {
   tripType: 'roundtrip' | 'oneway';
   setOrigin: (origin: string) => void;
   setDestination: (destination: string) => void;
+  setOriginDisplay: (display: string) => void;
+  setDestinationDisplay: (display: string) => void;
   setDepartDate: (date: Date) => void;
   setReturnDate: (date: Date) => void;
   setAdults: (count: number) => void;

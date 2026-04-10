@@ -191,6 +191,72 @@ def get_destination_image(code: str) -> str:
     return DESTINATION_IMAGES.get(code, DEFAULT_IMAGE)
 
 
+@router.get("/autocomplete")
+async def autocomplete_cities(
+    term: str = Query(..., min_length=1, description="Search term"),
+    locale: str = Query("en", description="Language locale"),
+):
+    """Autocomplete airports and cities from Travelpayouts."""
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            response = await client.get(
+                "https://autocomplete.travelpayouts.com/places2",
+                params={
+                    "term": term,
+                    "locale": locale,
+                    "types[]": ["city", "airport"],
+                },
+            )
+            if response.status_code == 200:
+                raw = response.json()
+                results = []
+                seen_codes = set()
+                for item in raw:
+                    code = item.get("code", "")
+                    if not code or code in seen_codes:
+                        continue
+                    seen_codes.add(code)
+                    city_name = item.get("name", "")
+                    country = item.get("country_name", "")
+                    item_type = item.get("type", "")
+                    results.append({
+                        "code": code,
+                        "name": city_name,
+                        "country": country,
+                        "type": item_type,
+                        "display": f"{city_name} ({code})" if city_name else code,
+                    })
+                logger.info(f"Autocomplete for '{term}': {len(results)} results")
+                return results[:10]
+            else:
+                logger.warning(f"Autocomplete API error: {response.status_code}")
+                # Fallback to local CITY_NAMES
+                return _local_search(term)
+    except Exception as e:
+        logger.error(f"Autocomplete error: {e}")
+        return _local_search(term)
+
+
+def _local_search(term: str):
+    """Fallback local search using CITY_NAMES dict."""
+    term_lower = term.lower()
+    results = []
+    for code, info in CITY_NAMES.items():
+        city = info["city"]
+        country = info["country"]
+        if (term_lower in city.lower() or
+            term_lower in country.lower() or
+            term_lower in code.lower()):
+            results.append({
+                "code": code,
+                "name": city,
+                "country": country,
+                "type": "city",
+                "display": f"{city} ({code})",
+            })
+    return results[:10]
+
+
 def generate_flight_deeplink(origin: str, destination: str, depart_date: str = None, return_date: str = None) -> str:
     """Generate Aviasales affiliate deep link."""
     if depart_date:

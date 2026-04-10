@@ -18,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { LinearGradient } from 'expo-linear-gradient';
+import AirportSearch from '../../src/components/AirportSearch';
 import { useSearchStore } from '../../src/store/searchStore';
 import { travelpayoutsApi } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
@@ -29,7 +30,7 @@ var CARD_WIDTH = screenWidth * 0.7;
 
 export default function HomeScreen() {
   var router = useRouter();
-  var { origin, destination, setOrigin, setDestination } = useSearchStore();
+  var { origin, destination, setOrigin, setDestination, originDisplay, destinationDisplay, setOriginDisplay, setDestinationDisplay } = useSearchStore();
   var { locale, isRTL, loadSavedLocale } = useLanguageStore();
   var isZH = locale === 'zh';
   var zhSpacing = isZH ? { letterSpacing: 2 } : null;
@@ -127,35 +128,27 @@ export default function HomeScreen() {
                 <Text style={[styles.searchTitle, isRTL && styles.textRight, zhSpacing]}>{t('quickSearch')}</Text>
                 <View style={styles.searchTitleLine} />
               </View>
-              <View style={styles.glassInput}>
-                <Ionicons name="airplane-outline" size={20} color="#1976D2" />
-                <TextInput
-                  style={[styles.searchInputText, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
-                  placeholder={t('fromCity')}
-                  placeholderTextColor="rgba(0,0,0,0.5)"
-                  value={origin}
-                  onChangeText={setOrigin}
-                  autoCapitalize="characters"
-                  maxLength={3}
-                />
-              </View>
+              <AirportSearch
+                value={origin}
+                displayValue={originDisplay}
+                onSelect={function(code, display) { setOrigin(code); setOriginDisplay(display); }}
+                placeholder={t('fromCity')}
+                icon="airplane-outline"
+                style={{ zIndex: 102 }}
+              />
               <View style={styles.swapRow}>
                 <TouchableOpacity style={styles.swapBtn} onPress={swapCities}>
                   <Ionicons name="swap-vertical" size={20} color="#1976D2" />
                 </TouchableOpacity>
               </View>
-              <View style={styles.glassInput}>
-                <Ionicons name="location-outline" size={20} color="#1976D2" />
-                <TextInput
-                  style={[styles.searchInputText, isRTL && { textAlign: 'right', marginLeft: 0, marginRight: 10 }]}
-                  placeholder={t('toCity')}
-                  placeholderTextColor="rgba(0,0,0,0.5)"
-                  value={destination}
-                  onChangeText={setDestination}
-                  autoCapitalize="characters"
-                  maxLength={3}
-                />
-              </View>
+              <AirportSearch
+                value={destination}
+                displayValue={destinationDisplay}
+                onSelect={function(code, display) { setDestination(code); setDestinationDisplay(display); }}
+                placeholder={t('toCity')}
+                icon="location-outline"
+                style={{ zIndex: 101 }}
+              />
             </View>
 
             {/* Search Button inside hero */}

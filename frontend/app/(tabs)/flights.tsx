@@ -19,6 +19,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Linking from 'expo-linking';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { format, addDays } from 'date-fns';
+import AirportSearch from '../../src/components/AirportSearch';
 import { useSearchStore } from '../../src/store/searchStore';
 import { travelpayoutsApi, AFFILIATE_CONFIG } from '../../src/api/travelpayouts';
 import { t, useLanguageStore } from '../../src/i18n';
@@ -33,8 +34,12 @@ export default function FlightsScreen() {
     children,
     infants,
     tripType,
+    originDisplay,
+    destinationDisplay,
     setOrigin,
     setDestination,
+    setOriginDisplay,
+    setDestinationDisplay,
     setDepartDate,
     setReturnDate,
     setAdults,
@@ -198,21 +203,14 @@ export default function FlightsScreen() {
               </View>
 
               {/* From */}
-              <View style={styles.glassInput}>
-                <Ionicons name="airplane-outline" size={20} color="#1976D2" />
-                <View style={styles.inputLabelWrap}>
-                  <Text style={styles.inputLabel}>{t('fromIATA')}</Text>
-                  <TextInput
-                    style={styles.glassInputText}
-                    placeholder=""
-                    placeholderTextColor="rgba(0,0,0,0.45)"
-                    value={origin}
-                    onChangeText={setOrigin}
-                    autoCapitalize="characters"
-                    maxLength={3}
-                  />
-                </View>
-              </View>
+              <AirportSearch
+                value={origin}
+                displayValue={originDisplay}
+                onSelect={function(code, display) { setOrigin(code); setOriginDisplay(display); }}
+                placeholder={t('fromIATA')}
+                icon="airplane-outline"
+                style={{ zIndex: 102 }}
+              />
 
               <View style={styles.swapRow}>
                 <TouchableOpacity style={styles.swapBtn} onPress={swapLocations}>
@@ -221,21 +219,14 @@ export default function FlightsScreen() {
               </View>
 
               {/* To */}
-              <View style={styles.glassInput}>
-                <Ionicons name="location-outline" size={20} color="#1976D2" />
-                <View style={styles.inputLabelWrap}>
-                  <Text style={styles.inputLabel}>{t('toIATA')}</Text>
-                  <TextInput
-                    style={styles.glassInputText}
-                    placeholder=""
-                    placeholderTextColor="rgba(0,0,0,0.45)"
-                    value={destination}
-                    onChangeText={setDestination}
-                    autoCapitalize="characters"
-                    maxLength={3}
-                  />
-                </View>
-              </View>
+              <AirportSearch
+                value={destination}
+                displayValue={destinationDisplay}
+                onSelect={function(code, display) { setDestination(code); setDestinationDisplay(display); }}
+                placeholder={t('toIATA')}
+                icon="location-outline"
+                style={{ zIndex: 101 }}
+              />
 
               {/* Dates */}
               <View style={styles.glassDateRow}>
