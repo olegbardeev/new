@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,6 +12,7 @@ import {
   Modal,
   Platform,
   Dimensions,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -28,6 +29,13 @@ export default function HotelsScreen() {
   var { locale, isRTL } = useLanguageStore();
   var isZH = locale === 'zh';
   var zhSpacing = isZH ? { letterSpacing: 2 } : null;
+  var scrollY = useRef(new Animated.Value(0)).current;
+  var AnimatedImageBg = Animated.createAnimatedComponent(ImageBackground);
+  var parallaxTranslate = scrollY.interpolate({
+    inputRange: [0, 300],
+    outputRange: [0, -80],
+    extrapolate: 'clamp',
+  });
   const [destination, setDestination] = useState('');
   const [checkInDate, setCheckInDate] = useState(addDays(new Date(), 7));
   const [checkOutDate, setCheckOutDate] = useState(addDays(new Date(), 10));
@@ -105,13 +113,23 @@ export default function HotelsScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header with Background Image */}
-        <ImageBackground
-          source={require('../../assets/images/header-bg.png')}
-          style={styles.header}
-          resizeMode="cover"
-        >
+      <Animated.ScrollView
+        showsVerticalScrollIndicator={false}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: false }
+        )}
+        scrollEventThrottle={16}
+      >
+        {/* Header with Parallax Background */}
+        <View style={styles.header}>
+          <AnimatedImageBg
+            source={require('../../assets/images/header-bg.png')}
+            style={[styles.parallaxBg, { transform: [{ translateY: parallaxTranslate }] }]}
+            resizeMode="cover"
+          >
+            <View />
+          </AnimatedImageBg>
           <View style={styles.headerOverlay}>
             <View style={styles.glassContainer}>
               <Image
@@ -122,7 +140,7 @@ export default function HotelsScreen() {
             </View>
             <Text style={[styles.headerSubtitle, zhSpacing]}>{t('bestHotelRates')}</Text>
           </View>
-        </ImageBackground>
+        </View>
 
             {/* Search Area - on grey background */}
             <View style={styles.searchArea}>
@@ -258,7 +276,7 @@ export default function HotelsScreen() {
         </View>
 
         <View style={styles.bottomPadding} />
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* iOS Date Pickers */}
       {Platform.OS === 'ios' && showCheckInPicker && (
@@ -410,6 +428,15 @@ const styles = StyleSheet.create({
   },
   header: {
     minHeight: 180,
+    overflow: 'hidden',
+  },
+  parallaxBg: {
+    position: 'absolute',
+    top: -40,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 260,
   },
   headerOverlay: {
     flex: 1,

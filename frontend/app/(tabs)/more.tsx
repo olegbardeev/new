@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
   Dimensions,
   ActivityIndicator,
   Modal,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -85,6 +86,13 @@ export default function MoreScreen() {
   var { locale, isRTL, setLocale } = useLanguageStore();
   var isZH = locale === 'zh';
   var zhSpacing = isZH ? { letterSpacing: 2 } : null;
+  var scrollY = useRef(new Animated.Value(0)).current;
+  var AnimatedImageBg = Animated.createAnimatedComponent(ImageBackground);
+  var parallaxTranslate = scrollY.interpolate({
+    inputRange: [0, 300],
+    outputRange: [0, -80],
+    extrapolate: 'clamp',
+  });
   var [destinations, setDestinations] = useState([]);
   var [loading, setLoading] = useState(true);
   var [showLanguageModal, setShowLanguageModal] = useState(false);
@@ -129,13 +137,23 @@ export default function MoreScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header with Background Image */}
-        <ImageBackground
-          source={require('../../assets/images/header-bg.png')}
-          style={styles.header}
-          resizeMode="cover"
-        >
+      <Animated.ScrollView
+        showsVerticalScrollIndicator={false}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: false }
+        )}
+        scrollEventThrottle={16}
+      >
+        {/* Header with Parallax Background */}
+        <View style={styles.header}>
+          <AnimatedImageBg
+            source={require('../../assets/images/header-bg.png')}
+            style={[styles.parallaxBg, { transform: [{ translateY: parallaxTranslate }] }]}
+            resizeMode="cover"
+          >
+            <View />
+          </AnimatedImageBg>
           <View style={styles.headerOverlay}>
             <View style={styles.glassContainer}>
               <Image
@@ -145,7 +163,7 @@ export default function MoreScreen() {
               />
             </View>
           </View>
-        </ImageBackground>
+        </View>
 
         {/* Language Selection - inline buttons with choose text */}
         <View style={styles.section}>
@@ -317,7 +335,7 @@ export default function MoreScreen() {
         </View>
 
         <View style={styles.bottomPadding} />
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* Language Selection Modal */}
       <Modal visible={showLanguageModal} transparent animationType="slide">
@@ -362,6 +380,15 @@ var styles = StyleSheet.create({
   },
   header: {
     minHeight: 180,
+    overflow: 'hidden',
+  },
+  parallaxBg: {
+    position: 'absolute',
+    top: -40,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 260,
   },
   headerOverlay: {
     flex: 1,
